@@ -1,0 +1,27 @@
+name: Update stats card
+
+on:
+  schedule:
+    - cron: "17 0 * * *"   # every day, 05:17 Tashkent
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Render assets/stats.svg
+        run: python tools/profile_card.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg
+          git diff --cached --quiet || git commit -m "stats card: $(date -u +%F)"
+          git push
