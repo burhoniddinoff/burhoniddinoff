@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Profil banneri (assets/banner-dark.svg, assets/banner-light.svg): to'lqin chiziqlar va aylanayotgan piramida.
-Bir marta yig'iladi: python3 tools/banner.py
+"""O'zgarmaydigan rasmlar: assets/banner-*.svg (to'lqin chiziqlar va aylanayotgan piramida) va
+assets/flow-*.svg (hisobot 1C hujjatiga aylanadigan yo'l). Bir marta yig'iladi: python3 tools/banner.py
 """
 import math, os, colorsys
 
@@ -100,8 +100,39 @@ def banner(name):
         accent=t['accent'], border=t['border'], SANS=SANS, MONO=MONO, waves=waves(t), pyr=pyramid(t), r=r)
 
 
+def flow(name):
+    t = THEMES[name]
+    dark = name == 'dark'
+    box, red = ('#161b22', '#f85149') if dark else ('#f6f8fa', '#cf222e')
+    bg, blue = t['bg'][0], t['line'][0] if not dark else '#58a6ff'
+    B = [  # x, y, en, sarlavha, izoh, rang
+        (26, 26, 164, 'Telegram', 'PDF reports', blue), (26, 104, 164, 'Google Sheets', 'daily tables', blue), (26, 182, 164, 'E-invoices', 'incoming, outgoing', blue),
+        (242, 104, 128, 'Python', 'reads the source', t['accent']), (420, 104, 128, 'Check', 'do totals match?', t['accent']),
+        (420, 200, 128, 'Stop', 'show the gap', red), (600, 104, 112, '1C', 'via OData', t['accent']),
+        (762, 104, 112, 'Read back', 'and compare', t['accent']), (762, 200, 112, 'Done', 'report sent', t['accent'])]
+    L = [('M190 53C220 53 212 131 242 131', blue, 0), ('M190 131H242', blue, .5), ('M190 209C220 209 212 131 242 131', blue, 1),
+         ('M370 131H420', t['accent'], 1.4), ('M548 131H600', t['accent'], 2.2), ('M712 131H762', t['accent'], 3), ('M818 158V200', t['accent'], 3.8), ('M484 158V200', red, None)]
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-label="Telegram PDFs, Google Sheets and e-invoices go to a Python '
+         'parser, totals are checked, the document is written to 1C through OData, read back and compared, then a report is sent. If totals do not match, it stops.">'
+         '<style>text{font-family:%s;text-anchor:middle}.h{font-size:15px;font-weight:700;fill:%s}.m{font-size:12px;fill:%s}</style>'
+         '<rect x=".5" y=".5" width="899" height="279" rx="12" fill="%s" stroke="%s"/>' % (MONO, t['fg'], t['muted'], bg, t['border'])]
+    for d, c, at in L:
+        o.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.6" stroke-opacity=".55"%s/>' % (d, c, ' stroke-dasharray="4 4"' if at is None else ''))
+        if at is not None:  # nuqta yo'l bo'ylab yuradi, butun aylanish 5 s
+            k0, k1 = at / 5, (at + .8) / 5
+            o.append('<circle r="4" fill="%s" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;%.3f;%.3f;1" path="%s"/>'
+                     '<animate attributeName="opacity" dur="5s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;%.3f;%.3f;1" values="%s;1;0;0"/></circle>' % (
+                         c, k0, k1, d, k0, k1, 1 if at == 0 else 0))
+    o.append('<text x="574" y="122" class="m">yes</text><text x="500" y="184" class="m">no</text>')
+    for x, y, w, h, m, c in B:
+        o.append('<rect x="%d" y="%d" width="%d" height="54" rx="9" fill="%s" stroke="%s" stroke-width="1.4"/><text x="%d" y="%d" class="h">%s</text><text x="%d" y="%d" class="m">%s</text>' % (
+            x, y, w, box, c, x + w // 2, y + 23, h, x + w // 2, y + 41, m))
+    return ''.join(o) + '</svg>\n'
+
+
 if __name__ == '__main__':
     for name in THEMES:
-        p = os.path.join(ROOT, 'assets', 'banner-%s.svg' % name)
-        open(p, 'w', encoding='utf-8', newline='\n').write(banner(name))
-        print(p, os.path.getsize(p))
+        for part, make in (('banner', banner), ('flow', flow)):
+            p = os.path.join(ROOT, 'assets', '%s-%s.svg' % (part, name))
+            open(p, 'w', encoding='utf-8', newline='\n').write(make(name))
+            print(p, os.path.getsize(p))

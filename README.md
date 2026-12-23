@@ -152,17 +152,12 @@ Two portable Windows apps: warehouse balances as ready-made pictures, and 1C dat
 
 The same path runs every working day: read the source, check it, write it, then read it back.
 
-```mermaid
-flowchart LR
-    A[PDF from Telegram] --> P[Python parser]
-    B[Google Sheets] --> P
-    C[E-invoices] --> P
-    P --> V{Totals match?}
-    V -- no --> S[Stop and show the difference]
-    V -- yes --> O[1C via OData]
-    O --> R[Read back and compare]
-    R --> D[Done, report sent]
-```
+<p>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/flow-light.svg">
+  <img src="assets/flow-dark.svg" width="100%" alt="Telegram PDFs, Google Sheets and e-invoices go to a Python parser, totals are checked, the document is written to 1C through OData, read back and compared, then a report is sent. If totals do not match, it stops.">
+</picture>
+</p>
 
 ## 📈 Activity
 
@@ -249,4 +244,4 @@ flowchart LR
 </picture>
 </p>
 
-<p align="center"><sub>The banner, the cards and the snake are plain SVG drawn by <a href="tools">two small Python scripts</a> in this repository.</sub></p>
+<p align="center"><sub>The banner, the scheme, the cards and the snake are plain SVG drawn by <a href="tools">two small Python scripts</a> in this repository.</sub></p>
