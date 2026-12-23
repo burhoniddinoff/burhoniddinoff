@@ -109,7 +109,7 @@ def train(p, y):
     for i in range(5):
         x = i * 78
         front = i == 4
-        cars += '<path d="M%d %dv-17%sv17z" fill="%s"/>' % (x, y, 'h64q9 2 11 11l1 6' if front else 'h76', p['train'])
+        cars += '<path d="M%d %dv-17%sz" fill="%s"/>' % (x, y, 'h60q12 1 15 11l1 6' if front else 'h76v17', p['train'])
         cars += '<path d="M%d %dh%dv4h-%dz" fill="%s"/><path d="M%d %dh%dv1.800h-%dz" fill="%s"/>' % (x, y - 4, 76, 76, p['tshade'], x, y - 6.6 // 1, 76, 76, p['tline'])
         cars += ''.join('<rect x="%d" y="%d" width="8" height="6" rx="1" fill="%s"/>' % (x + 5 + k * 11, y - 14, p['twin']) for k in range(6 if not front else 5))
     return '<g>%s<animateTransform attributeName="transform" type="translate" dur="22s" repeatCount="indefinite" keyTimes="0;.7;1" values="-400 0;920 0;920 0"/></g>' % cars
