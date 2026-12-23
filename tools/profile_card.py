@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Profil rasmlari — faqat stdlib, har kuni GitHub Actions ishga tushiradi (.github/workflows/stats.yml).
-  assets/card-*.svg   terminal karta: ASCII piramida, tanishuv, jonli raqamlar
+  assets/card-*.svg   terminal karta: ASCII personaj, tanishuv, jonli raqamlar
   assets/city-*.svg   so'nggi 26 hafta 3D shahar + tillar ulushi
   assets/snake-*.svg  o'sha kunlarni yeb chiqadigan ilon
-Manba: GitHub'ning o'z hissa kalendari (private hissalar soni ham kiradi), assets/lang.json, assets/wakatime.json.
+Manba: GitHub'ning o'z hissa kalendari (private hissalar soni ham kiradi), assets/lang.json, assets/wakatime.json, assets/ascii.json.
 python3 tools/profile_card.py [--html contributions.html] [--out assets]
 """
 import datetime, html as H, json, math, os, re, sys, urllib.request
@@ -14,11 +14,11 @@ WEEKS = 26
 MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 THEMES = {
     'dark': dict(bg='#0d1117', panel='#161b22', border='#30363d', fg='#e6edf3', muted='#8b949e', accent='#58a6ff',
-                 green='#3fb950', key='#ffa657', dots='#3d444d', levels=['#1b222b', '#0e5a32', '#12843f', '#2fb454', '#56e07a'],
-                 ascii=['#a371f7', '#3fb950', '#f778ba', '#58a6ff']),
+                 green='#3fb950', key='#ffa657', dots='#3d444d', levels=['#1b222b', '#443c86', '#7d58ad', '#cc6f9c', '#f7a981'], hero='#f7a981', snake='#8fd3ff',
+                 ascii=dict(m='#ffe9b8', k='#b39c74', h='#6f7fe8', i='#c3ccff', b='#4a58b8', r='#ff7b8b', c='#a78bfa', o='#ffb7a0', g='#5a4a8e', s='#8b949e')),
     'light': dict(bg='#ffffff', panel='#f6f8fa', border='#d0d7de', fg='#1f2328', muted='#59636e', accent='#0969da',
-                  green='#1a7f37', key='#953800', dots='#c4ccd4', levels=['#e9edf1', '#9be9a8', '#56cf74', '#30a14e', '#1f7a3c'],
-                  ascii=['#8250df', '#1a7f37', '#bf3989', '#0969da']),
+                  green='#1a7f37', key='#953800', dots='#c4ccd4', levels=['#e9edf1', '#c5bdf0', '#9a86dd', '#c868a6', '#e8637c'], hero='#c2255c', snake='#0969da',
+                  ascii=dict(m='#e0a63a', k='#eed9a8', h='#1b2244', i='#5266c9', b='#3a4f98', r='#d6336c', c='#262c47', o='#f0637a', g='#5aa06f', s='#afb8c1')),
 }
 LANG_COLORS = {'Python': '#3572A5', 'JavaScript': '#e3c93b', 'HTML': '#e34c26', 'CSS': '#663399', 'PowerShell': '#5391FE',
                'C#': '#178600', 'Shell': '#89e051', 'TypeScript': '#3178c6', '1C': '#ffcc00', 'Kotlin': '#A97BFF',
@@ -99,44 +99,13 @@ def frame(t, w, h, label, title=None, css=''):
 
 
 # ---------- terminal karta ----------
-def ascii_pyramid(cols=44, rows=27, angle=1.24, tilt=.30):
-    """Banner'dagi piramidaning harflardan yasalgan ko'rinishi: har katak (belgi, yuz raqami)."""
-    ring = [(math.cos(angle + k * math.pi / 2), 0, math.sin(angle + k * math.pi / 2)) for k in range(4)]
-
-    def rot(p):
-        x, y, z = p
-        return x, y * math.cos(tilt) - z * math.sin(tilt), y * math.sin(tilt) + z * math.cos(tilt)
-    faces = []
-    for up in (1, -1):
-        for k in range(4):
-            a, b, c = rot((0, 1.18 * up, 0)), rot(ring[k]), rot(ring[(k + 1) % 4])
-            faces.append((a, b, c, (0 if up > 0 else 2) + k % 2))
-    grid = []
-    for r in range(rows):
-        line = []
-        for q in range(cols):
-            x, y = (q + .5) / cols * 2.12 - 1.06, 1.22 - (r + .5) / rows * 2.44
-            hit = None
-            for a, b, c, f in faces:
-                det = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
-                if abs(det) < 1e-9:
-                    continue
-                u = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / det
-                v = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / det
-                w = 1 - u - v
-                if min(u, v, w) >= 0:
-                    z = u * a[2] + v * b[2] + w * c[2]
-                    if hit is None or z > hit[0]:
-                        hit = (z, min(u, v, w) * 3, f)
-            if hit is None:
-                line.append((' ', 0))
-            else:
-                e, f = hit[1], hit[2]
-                band = e * 5.2 % 1  # yuz ichidagi uchburchak halqalar
-                ch = '@' if e < .07 else '#%*+=-:.'[min(7, int(band * 7.99))]
-                line.append((ch, f))
-        grid.append(line)
-    return grid
+def ascii_art():
+    """assets/ascii.json (oy, bola, mushuk): har katak rang guruhi -> [(belgi, guruh)]."""
+    ramp = dict(m='::;:', k='.', h='@%#@', i='*', b='#%*#', r='O', c='@', o='+', g='=-', s='.*+')
+    out = []
+    for y, row in enumerate(json.load(open(os.path.join(ROOT, 'assets', 'ascii.json'), encoding='utf-8'))):
+        out.append([(' ' if c == ' ' else ramp[c][(x * 7 + y * 5) % len(ramp[c])], c) for x, c in enumerate(row)])
+    return out
 
 
 def card(days, st, t):
@@ -145,7 +114,7 @@ def card(days, st, t):
               % (fmt(st['total']), st['active'], st['cur']), 'abdulqodir@andijan: ~',
               '.cur{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.cur{animation:none}}')
     o.append('<text x="26" y="62" font-size="13"><tspan class="g">$</tspan> whoami --full</text>')
-    for r, line in enumerate(ascii_pyramid()):
+    for r, line in enumerate(ascii_art()):
         s, i = '', 0
         while i < len(line):
             j = i
@@ -154,7 +123,7 @@ def card(days, st, t):
             txt = H.escape(''.join(c for c, _ in line[i:j])).replace(' ', '\u00a0')
             s += txt if line[i][0] == ' ' else '<tspan fill="%s">%s</tspan>' % (t['ascii'][line[i][1]], txt)
             i = j
-        o.append('<text x="30" y="%.1f" font-size="12" textLength="312" lengthAdjust="spacingAndGlyphs" xml:space="preserve">%s</text>' % (84 + r * 13.6, s))
+        o.append('<text x="26" y="%.1f" font-size="8.6" font-weight="700" textLength="324" lengthAdjust="spacingAndGlyphs" xml:space="preserve">%s</text>' % (82 + r * 8.5, s))
 
     X0, X1, y = 384, 872, 62
 
@@ -179,14 +148,14 @@ def card(days, st, t):
         row(k2, v2, m + 12, X1, 'b ' + c2)
     head('abdulqodir@andijan')
     row('Location', 'Andijan, Uzbekistan')
-    row('Coding since', '2022, started with Android')
-    row('Now', 'Telegram bots, web apps, 1C automation')
+    row('Coding since', '2022')
+    row('Builds', 'Telegram bots, web apps, Windows tools')
     y += 9
     row('Languages.Now', 'Python, JavaScript, PowerShell, C#')
     row('Languages.Before', 'Kotlin, Java')
     row('Backend', 'FastAPI, aiogram, SQLite, Linux')
     row('Frontend', 'React, Telegram Mini Apps')
-    row('Automation', '1C OData, Google Sheets, Hikvision')
+    row('Integrations', 'Google Sheets, Hikvision, 1C')
     y += 11
     head('Contact')
     row('Telegram', '@brxnw')
@@ -245,8 +214,8 @@ def city(days, st, t, langs, waka):
             seen = date.month
     # o'ng yuqori burchak: asosiy raqam
     o.append('<text x="872" y="50" font-size="13" class="m" text-anchor="end">contributions this month</text>'
-             '<text x="872" y="92" font-size="40" class="b g" text-anchor="end">%s</text>'
-             '<text x="872" y="118" font-size="13" class="m" text-anchor="end">last 26 weeks, one tower per day</text>' % fmt(st['month']))
+             '<text x="872" y="92" font-size="40" class="b" style="fill:%s" text-anchor="end">%s</text>'
+             '<text x="872" y="118" font-size="13" class="m" text-anchor="end">last 26 weeks, one tower per day</text>' % (t['hero'], fmt(st['month'])))
     o.append('<path d="M26 452H874" stroke="%s"/>' % t['border'])
     bw = W - 52
     for n, (title, data) in enumerate((('code in my repositories', langs), ('all-time coding hours, WakaTime', waka))):
@@ -293,7 +262,7 @@ def snake(days, t):
         lag = k * .62 * step / dur
         o.append('<g transform="translate(%.1f %.1f)"><animateMotion dur="%.2fs" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;%.4f;%.4f;1" path="%s"/>'
                  '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>%s</g>' % (
-                     0, 0, dur, lag, frac + lag, d, -r, -r, 2 * r, 2 * r, r * .62, t['ascii'][0], eyes))
+                     0, 0, dur, lag, frac + lag, d, -r, -r, 2 * r, 2 * r, r * .62, t['snake'], eyes))
     o.append('</svg>')
     return '\n'.join(o) + '\n'
 
