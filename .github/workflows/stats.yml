@@ -1,4 +1,4 @@
-name: Update stats card
+name: Update profile cards
 
 on:
   schedule:
@@ -16,12 +16,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Render assets/stats.svg
+      - name: Render the terminal card, the 3D city and the snake
         run: python tools/profile_card.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg
-          git diff --cached --quiet || git commit -m "stats card: $(date -u +%F)"
+          git add assets
+          git diff --cached --quiet || git commit -m "profile cards: $(date -u +%F)"
           git push
