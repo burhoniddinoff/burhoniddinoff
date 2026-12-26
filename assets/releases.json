@@ -1,9 +1,9 @@
 [
  {
   "date": "2026-12-26",
-  "name": "Akuma Notch 0.42.0",
-  "url": "https://github.com/burhoniddinoff/akuma-notch/releases/tag/v0.42.0",
-  "text": "notch, dock and widgets for Windows",
-  "uz": "Windows uchun notch, dok va vidjetlar"
+  "name": "Akuma Notch 0.45.2",
+  "url": "https://github.com/burhoniddinoff/akuma-notch/releases/tag/v0.45.2",
+  "text": "window snapping, drawing on screenshots, the lock screen",
+  "uz": "oynani joylash, skrinshotga chizish, qulf ekrani"
  }
 ]

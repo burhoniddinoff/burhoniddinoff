@@ -23,7 +23,7 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 
 <!-- latest -->
 - **Bot oynasi 2.8**, 26 Dec: a new chat view with its own voice player
-- [Akuma Notch 0.42.0](https://github.com/burhoniddinoff/akuma-notch/releases/tag/v0.42.0), 26 Dec: notch, dock and widgets for Windows
+- [Akuma Notch 0.45.2](https://github.com/burhoniddinoff/akuma-notch/releases/tag/v0.45.2), 26 Dec: window snapping, drawing on screenshots, the lock screen
 - [Berdim-oldim](https://t.me/BerdimOldimBot), 24 Dec: instalments, your own cash, a monthly report
 - [Shaxmat tahlili](https://shaxmat-tahlili.pages.dev), 23 Dec: short links that show the board
 - **Live Uzbek subtitles**, 22 Dec: the queue survives a restart
