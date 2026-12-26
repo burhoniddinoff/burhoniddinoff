@@ -1,6 +1,6 @@
 [
  {"date": "2026-12-26", "name": "Bot oynasi 2.8", "text": "a new chat view with its own voice player", "uz": "yangi suhbat ko'rinishi, o'z ovoz pleyeri"},
  {"date": "2026-12-24", "name": "Berdim-oldim", "url": "https://t.me/BerdimOldimBot", "text": "instalments, your own cash, a monthly report", "uz": "bo'lib to'lash, o'zingizdagi pul, oylik hisobot"},
- {"date": "2026-12-23", "name": "Shaxmat tahlili", "url": "https://shaxmat-tahlili.pages.dev", "text": "short links that show the board", "uz": "doskani ko'rsatadigan qisqa havola"},
+ {"date": "2026-12-26", "name": "Shaxmat tahlili", "url": "https://github.com/burhoniddinoff/shaxmat-tahlili", "text": "the source code is open", "uz": "kodi ochiq bo'ldi"},
  {"date": "2026-12-22", "name": "Live Uzbek subtitles", "text": "the queue survives a restart", "uz": "navbat qayta yoqilganda ham saqlanadi"}
 ]
