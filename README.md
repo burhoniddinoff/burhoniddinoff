@@ -26,9 +26,9 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 </picture>
 </p>
 
-<table>
+<table align="left">
 <tr>
-<td width="50%" valign="top">
+<td width="412" height="187" valign="top">
 
 ### Background
 
@@ -37,7 +37,12 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 - **Since then**: bots, web apps and desktop tools, running on Linux servers I maintain
 
 </td>
-<td width="50%" valign="top">
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td width="412" height="187" valign="top">
 
 ### Currently
 
@@ -49,13 +54,38 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 </tr>
 </table>
 
+<br clear="all">
+
 ## Projects
 
-Most of these live in private repositories, so here is what each one does.
+Most of these live in private repositories, so here is what each one does. All pictures use sample data.
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="846" valign="top">
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/projects/notch-phone.jpg">
+  <img src="assets/projects/notch.jpg" width="100%" alt="Akuma Notch: the open notch with the Today page, a desktop with a large date, widgets and the dock">
+</picture>
+
+### Akuma Notch
+
+<p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
+
+A notch, a dock and desktop widgets for Windows: music controls, weather, timers, calendar, clipboard history and per-app volume in one small program.
+
+`C#` `WPF` `.NET 10`
+
+</td>
+</tr>
+</table>
+
+<table align="left">
+<tr>
+<td width="412" valign="top">
+
+<img src="assets/projects/davomat.jpg" width="100%" alt="Attendance dashboard with today's check-ins, sample data">
 
 ### Davomat
 
@@ -66,7 +96,14 @@ Face ID attendance for a factory, in place of a paper log book. Hikvision termin
 `FastAPI` `React` `SQLite` `Hikvision`
 
 </td>
-<td width="50%" valign="top">
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td width="412" valign="top">
+
+<img src="assets/projects/production.jpg" width="100%" alt="A report and the ledger side by side, every row and the total match, sample data">
 
 ### Production records
 
@@ -78,8 +115,15 @@ Daily production, transfers and invoices are read from Telegram PDFs and Google 
 
 </td>
 </tr>
+</table>
+
+<br clear="all">
+
+<table align="left">
 <tr>
-<td width="50%" valign="top">
+<td width="412" valign="top">
+
+<img src="assets/projects/shaxmat.jpg" width="100%" alt="Chess board with arrows on a mistake and its explanation">
 
 ### [Shaxmat tahlili](https://shaxmat-tahlili.pages.dev)
 
@@ -90,7 +134,14 @@ Chess game review in the browser with no daily limit. Stockfish 19 runs on WebAs
 `JavaScript` `WebAssembly` `Stockfish` `Cloudflare Pages`
 
 </td>
-<td width="50%" valign="top">
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td width="412" valign="top">
+
+<img src="assets/projects/sale.jpg" width="100%" alt="Product page and admin panel of the store on two phones, sample data">
 
 ### [Andijon Sale](https://t.me/AndijonSaleBot)
 
@@ -102,19 +153,33 @@ A clothing store inside Telegram with sections, stock by size and order numbers.
 
 </td>
 </tr>
-<tr>
-<td width="50%" valign="top">
+</table>
 
-### Akuma Notch
+<br clear="all">
+
+<table align="left">
+<tr>
+<td width="412" valign="top">
+
+<img src="assets/projects/bot.jpg" width="100%" alt="Bot oynasi window: list of people on the left, a conversation on the right, sample data">
+
+### Bot oynasi
 
 <p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
 
-A notch, a dock and desktop widgets for Windows: music controls, weather, timers, calendar, clipboard history and per-app volume in one small program.
+A Windows app for running a Telegram bot. Every conversation is in one window: replies, photos, voice messages and polls, with search, saved answers, a list of unanswered chats and statistics.
 
-`C#` `WPF` `.NET 10`
+`Python` `Telethon` `WebView2` `C#`
 
 </td>
-<td width="50%" valign="top">
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td width="412" valign="top">
+
+<img src="assets/projects/berdim.jpg" width="100%" alt="Balance and an instalment plan in the Mini App on two phones, sample data">
 
 ### [Berdim-oldim](https://t.me/BerdimOldimBot)
 
@@ -126,8 +191,15 @@ A debt ledger in Telegram. It keeps who lent what to whom, and a Mini App shows 
 
 </td>
 </tr>
+</table>
+
+<br clear="all">
+
+<table align="left">
 <tr>
-<td width="50%" valign="top">
+<td width="412" valign="top">
+
+<img src="assets/projects/subtitles.jpg" width="100%" alt="Uzbek subtitle over a drawn night scene, the heard English line above">
 
 ### Live Uzbek subtitles
 
@@ -138,7 +210,14 @@ Listens to the computer's audio and shows translated Uzbek subtitles over the sc
 `Python` `Whisper` `NLLB-200` `CUDA`
 
 </td>
-<td width="50%" valign="top">
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td width="412" valign="top">
+
+<img src="assets/projects/warehouse.jpg" width="100%" alt="Stock balance table drawn by the app, sample data">
 
 ### Warehouse tools
 
@@ -151,6 +230,8 @@ Two portable Windows apps. One turns stock balances into ready-made pictures, th
 </td>
 </tr>
 </table>
+
+<br clear="all">
 
 ## From report to ledger
 
