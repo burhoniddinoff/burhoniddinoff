@@ -23,11 +23,11 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 ### Latest
 
 <!-- latest -->
-- **Bot oynasi 2.8**, 26 Dec: a new chat view with its own voice player
-- [Shaxmat tahlili](https://github.com/burhoniddinoff/shaxmat-tahlili), 26 Dec: the source code is open
 - [Akuma Notch 0.45.2](https://github.com/burhoniddinoff/akuma-notch/releases/tag/v0.45.2), 26 Dec: window snapping, drawing on screenshots, the lock screen
-- [Berdim-oldim](https://t.me/BerdimOldimBot), 24 Dec: instalments, your own cash, a monthly report
-- **Live Uzbek subtitles**, 22 Dec: the queue survives a restart
+- [Bot oynasi 2.8.0](https://github.com/burhoniddinoff/bot-window/releases/tag/v2.8.0), 26 Dec: a free download, a new chat view with a voice player
+- [AKUMA](https://akuma-uz.pages.dev/?lang=en), 26 Dec: my website, in three languages
+- [Claude office](https://github.com/burhoniddinoff/claude-office), 26 Dec: the source code is open
+- [Live Uzbek subtitles](https://github.com/burhoniddinoff/uzbek-subtitles), 26 Dec: the source code is open
 <!-- /latest -->
 
 </td>

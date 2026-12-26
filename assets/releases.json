@@ -5,5 +5,12 @@
   "url": "https://github.com/burhoniddinoff/akuma-notch/releases/tag/v0.45.2",
   "text": "window snapping, drawing on screenshots, the lock screen",
   "uz": "oynani joylash, skrinshotga chizish, qulf ekrani"
+ },
+ {
+  "date": "2026-12-26",
+  "name": "Bot oynasi 2.8.0",
+  "url": "https://github.com/burhoniddinoff/bot-window/releases/tag/v2.8.0",
+  "text": "a free download, a new chat view with a voice player",
+  "uz": "bepul yuklab olinadi, yangi suhbat ko'rinishi va ovoz pleyeri"
  }
 ]

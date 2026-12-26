@@ -9,8 +9,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from puzzle import ROOT, block
 
 USER, SHOW = 'burhoniddinoff', 5
-RELEASES = {'akuma-notch': ('notch, dock and widgets for Windows', "Windows uchun notch, dok va vidjetlar")}
-NEWS = {'v0.45.2': ('window snapping, drawing on screenshots, the lock screen', "oynani joylash, skrinshotga chizish, qulf ekrani")}  # what a release brought; without an entry the line says what the program is
+RELEASES = {'akuma-notch': ('notch, dock and widgets for Windows', "Windows uchun notch, dok va vidjetlar"),
+            'bot-window': ('a Windows app for running a Telegram bot', "Telegram botni boshqarish uchun Windows ilovasi")}
+NEWS = {'akuma-notch v0.45.2': ('window snapping, drawing on screenshots, the lock screen', "oynani joylash, skrinshotga chizish, qulf ekrani"),
+        'bot-window v2.8.0': ('a free download, a new chat view with a voice player', "bepul yuklab olinadi, yangi suhbat ko'rinishi va ovoz pleyeri")}  # what a release brought; without an entry the line says what the program is
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 
@@ -23,7 +25,7 @@ def releases():
             if os.environ.get('GITHUB_TOKEN'):
                 q.add_header('Authorization', 'Bearer ' + os.environ['GITHUB_TOKEN'])
             r = json.load(urllib.request.urlopen(q, timeout=20))
-            text, uz = NEWS.get(r['tag_name'], (text, uz))
+            text, uz = NEWS.get(repo + ' ' + r['tag_name'], (text, uz))
             out.append({'date': r['published_at'][:10], 'name': r['name'], 'url': r['html_url'], 'text': text, 'uz': uz})
         json.dump(out, open(kept, 'w', encoding='utf-8', newline='\n'), indent=1)
     except Exception as e:
@@ -42,7 +44,7 @@ def text(items, today):
 
 
 def main():
-    items = json.load(open(os.path.join(ROOT, 'assets', 'latest.json'), encoding='utf-8')) + releases()
+    items = releases() + json.load(open(os.path.join(ROOT, 'assets', 'latest.json'), encoding='utf-8'))  # on the same day a release comes first
     q = os.path.join(ROOT, 'README.md')
     s = open(q, encoding='utf-8').read()
     open(q, 'w', encoding='utf-8', newline='\n').write(block(s, 'latest', text(items, datetime.date.today())))
