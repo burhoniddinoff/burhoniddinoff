@@ -1,5 +1,7 @@
 <p>
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme:light)" srcset="assets/banner-phone-light.svg">
+  <source media="(max-width: 640px)" srcset="assets/banner-phone-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
   <img src="assets/banner-dark.svg" width="100%" alt="Abdulqodir. Telegram bots, web apps, Windows tools, Android.">
 </picture>
@@ -154,6 +156,8 @@ The same steps run every working day. If the totals do not match, nothing is wri
 
 <p>
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme:light)" srcset="assets/flow-phone-light.svg">
+  <source media="(max-width: 640px)" srcset="assets/flow-phone-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/flow-light.svg">
   <img src="assets/flow-dark.svg" width="100%" alt="Telegram PDFs, Google Sheets and e-invoices go to a Python parser, totals are checked, the document is written to the ledger through OData, read back and compared, then a report is sent. If totals do not match, it stops.">
 </picture>
