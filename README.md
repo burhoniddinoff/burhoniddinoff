@@ -73,7 +73,7 @@ Most of these live in private repositories, so here is what each one does. All p
 
 <p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
 
-A notch, a dock and desktop widgets for Windows: music controls, weather, timers, calendar, clipboard history and per-app volume in one small program.
+A notch, a dock and desktop widgets for Windows in one program: music with synced lyrics, a Today page with events, notes and a timer, clipboard history, text read from any picture on the screen, downloads, weather and a new wallpaper every day.
 
 `C#` `WPF` `.NET 10`
 
@@ -129,7 +129,7 @@ Daily production, transfers and invoices are read from Telegram PDFs and Google 
 
 <p><img src="https://img.shields.io/badge/live-238636?style=flat-square" alt="live"></p>
 
-Chess game review in the browser with no daily limit. Stockfish 19 runs on WebAssembly, grades every move and imports games directly from chess.com.
+Chess game review in the browser with no daily limit. Stockfish 19 runs on WebAssembly, grades every move and explains the mistakes. Games come from chess.com or lichess, in Uzbek or Russian, and it installs like an app.
 
 `JavaScript` `WebAssembly` `Stockfish` `Cloudflare Pages`
 
@@ -185,7 +185,7 @@ A Windows app for running a Telegram bot. Every conversation is in one window: r
 
 <p><img src="https://img.shields.io/badge/in_production-238636?style=flat-square" alt="in production"></p>
 
-A debt ledger in Telegram. It keeps who lent what to whom, and a Mini App shows every balance with its history.
+A debt ledger in Telegram, written in plain sentences. It splits a debt into instalments, reminds on the due date, counts your own cash at your own exchange rate and sends a monthly report and an Excel file.
 
 `Python` `Telegram Mini App` `SQLite`
 
