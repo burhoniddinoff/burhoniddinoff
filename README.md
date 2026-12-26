@@ -19,6 +19,8 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 
 <p>
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme:light)" srcset="assets/card-phone-light.svg">
+  <source media="(max-width: 640px)" srcset="assets/card-phone-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/card-light.svg">
   <img src="assets/card-dark.svg" width="100%" alt="Terminal card: location, languages, what changed this week and live GitHub numbers for the last year. Updated automatically every day.">
 </picture>
@@ -167,6 +169,8 @@ The same steps run every working day. If the totals do not match, nothing is wri
 
 <p>
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme:light)" srcset="assets/city-phone-light.svg">
+  <source media="(max-width: 640px)" srcset="assets/city-phone-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/city-light.svg">
   <img src="assets/city-dark.svg" width="100%" alt="3D city of the last weeks of contributions, one tower per day, and the languages in my projects. Private work included, updated automatically every day.">
 </picture>

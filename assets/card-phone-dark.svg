@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="526" viewBox="0 0 400 526" role="img" aria-label="Abdulqodir, Andijan, Uzbekistan. 5,719 contributions in the last year, 67 active days. 19 projects changed in the last 30 days. This week, 21–26 Dec: Akuma Notch, synced lyrics, Today page; Bot oynasi, new app, now 2.8; Shaxmat tahlili, lichess games.">
+<style>text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e6edf3}.m{fill:#8b949e}.a{fill:#58a6ff}.g{fill:#3fb950}.k{fill:#ffa657}.b{font-weight:600}</style>
+<rect x=".5" y=".5" width="399" height="525" rx="12" fill="#0d1117" stroke="#30363d"/>
+<path d="M.5 12.5a12 12 0 0 1 12-12h375a12 12 0 0 1 12 12v22.5h-399z" fill="#161b22"/><path d="M0 35h400" stroke="#30363d"/>
+<circle cx="22" cy="18" r="5.5" fill="#ff5f57"/>
+<circle cx="40" cy="18" r="5.5" fill="#febc2e"/>
+<circle cx="58" cy="18" r="5.5" fill="#28c840"/>
+<text x="200" y="22.5" font-size="12" class="m" text-anchor="middle">abdulqodir@andijan: ~</text>
+<text x="22" y="66" font-size="16" class="b">abdulqodir@andijan</text><path d="M206 61H378" stroke="#3d444d"/>
+<text x="22" y="95" font-size="16" class="k">Location</text><text x="378" y="95" font-size="16" text-anchor="end" class="b">Andijan, Uzbekistan</text>
+<text x="22" y="122" font-size="16" class="k">Coding since</text><text x="378" y="122" font-size="16" text-anchor="end" class="b">2022</text>
+<text x="22" y="149" font-size="16" class="k">Now</text><text x="378" y="149" font-size="16" text-anchor="end" class="b">Python, C#, JavaScript</text>
+<text x="22" y="176" font-size="16" class="k">Before</text><text x="378" y="176" font-size="16" text-anchor="end" class="b">Kotlin, Java</text>
+<text x="22" y="203" font-size="16" class="k">Android</text><text x="378" y="203" font-size="16" text-anchor="end" class="b">1,262 hours</text>
+<text x="22" y="230" font-size="16" class="k">Backend</text><text x="378" y="230" font-size="16" text-anchor="end" class="b">FastAPI, aiogram</text>
+<text x="22" y="257" font-size="16" class="k">Frontend</text><text x="378" y="257" font-size="16" text-anchor="end" class="b">React, Mini Apps</text>
+<text x="22" y="294" font-size="16" class="b">This week, 21–26 Dec</text><path d="M226 289H378" stroke="#3d444d"/>
+<text x="22" y="323" font-size="16" class="k">Akuma Notch</text><text x="378" y="323" font-size="16" text-anchor="end" class="b">synced lyrics, Today page</text>
+<text x="22" y="350" font-size="16" class="k">Bot oynasi</text><text x="378" y="350" font-size="16" text-anchor="end" class="b">new app, now 2.8</text>
+<text x="22" y="377" font-size="16" class="k">Shaxmat tahlili</text><text x="378" y="377" font-size="16" text-anchor="end" class="b">lichess games</text>
+<text x="22" y="414" font-size="16" class="b">Last 12 months</text><path d="M167 409H378" stroke="#3d444d"/>
+<text x="22" y="443" font-size="16" class="k">Contributions</text><text x="378" y="443" font-size="16" text-anchor="end" class="b a">5,719</text>
+<text x="22" y="470" font-size="16" class="k">Active days</text><text x="378" y="470" font-size="16" text-anchor="end" class="b">67</text>
+<text x="22" y="497" font-size="16" class="k">Projects, 30 days</text><text x="378" y="497" font-size="16" text-anchor="end" class="b g">19</text>
+</svg>

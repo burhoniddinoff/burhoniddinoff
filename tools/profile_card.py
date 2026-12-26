@@ -3,6 +3,7 @@
   assets/banner-*.svg  fasl manzarasi (tools/banner.py), sanaga qarab o'zi almashadi
   assets/card-*.svg    terminal karta: ASCII personaj, tanishuv, o'tgan hafta, jonli raqamlar
   assets/city-*.svg    so'nggi haftalar 3D shahar + tillar ulushi
+Hammasining telefon uchun alohida chizilgan *-phone-*.svg nusxasi bor: keng rasm telefonda uch baravar kichrayib, o'qilmaydi.
 Manba: GitHub'ning o'z hissa kalendari (private hissalar soni ham kiradi) va assets/ dagi json'lar:
   lang.json, projects.json  kod hajmi va o'zgargan loyihalar, haftada bir yangilanadi (yopiq repolar ham hisobda)
   week.json                 qo'lda yoziladi; eskirgan hafta kartadan o'zi tushib qoladi
@@ -222,6 +223,36 @@ def card(f, t):
     return '\n'.join(o) + '\n'
 
 
+def card_phone(f, t):
+    """400 birlik keng, matn 16 px: 308 px ekranda ham ~12 px bo'lib o'qiladi. ASCII rasm bu yerga sig'maydi."""
+    W, y, body = 400, 66, []
+
+    def head(s):
+        nonlocal y
+        y += 10 if body else 0
+        body.append('<text x="22" y="%d" font-size="16" class="b">%s</text><path d="M%.0f %dH378" stroke="%s"/>' % (y, esc(s), 22 + len(s) * 9.8 + 8, y - 5, t['dots']))
+        y += 29
+
+    def row(k, v, cls='b'):
+        nonlocal y
+        body.append('<text x="22" y="%d" font-size="16" class="k">%s</text><text x="378" y="%d" font-size="16" text-anchor="end" class="%s">%s</text>' % (y, esc(k), y, cls, esc(v)))
+        y += 27
+    head('abdulqodir@andijan')
+    for k, v in (('Location', 'Andijan, Uzbekistan'), ('Coding since', '2022'), ('Now', ', '.join(now(f)[:3])), ('Before', 'Kotlin, Java'),
+                 ('Android', '%s hours' % fmt(f['android'])), ('Backend', 'FastAPI, aiogram'), ('Frontend', 'React, Mini Apps')):
+        row(k, v)
+    if f['block']:
+        head(f['block'][0])
+        for k, v in f['block'][1]:
+            row(k, v)
+    head('Last 12 months')
+    row('Contributions', fmt(f['total']), 'b a')
+    row('Active days', str(f['active']))
+    if f['changed']:
+        row('Projects, 30 days', str(f['changed']), 'b g')
+    return '\n'.join(frame(t, W, y + 2, card_label(f), 'abdulqodir@andijan: ~') + body + ['</svg>']) + '\n'
+
+
 # ---------- 3D shahar ----------
 def shade(c, k):
     v = [int(c[i:i + 2], 16) for i in (1, 3, 5)]
@@ -287,13 +318,29 @@ def city(f, days, t):
     return '\n'.join(o + bar(f['langs'], 26, 874, 438) + ['</svg>']) + '\n'
 
 
+def city_phone(f, days, t):
+    n = 13
+    text, num = headline(f, days, n)
+    o = frame(t, 400, 412, city_label(f, n))
+    o.append('<text x="22" y="40" font-size="16" class="m">%s</text><text x="22" y="82" font-size="40" class="b" style="fill:%s">%s</text>'
+             '<text x="378" y="68" font-size="14" class="m" text-anchor="end">last %d weeks,</text><text x="378" y="87" font-size="14" class="m" text-anchor="end">one tower per day</text>' % (text, t['hero'], num, n))
+    o += towers(weeks(days, n), t, 17.4, 7.7, 140, 118, 7.4, 14)
+    o.append('<path d="M22 318H378" stroke="%s"/>' % t['border'])
+    o += bar(f['langs'], 22, 378, 334)
+    for i, (name, v) in enumerate(f['langs'][:4]):
+        x, y = 22 + i % 2 * 186, 366 + i // 2 * 24
+        o.append('<circle cx="%d" cy="%d" r="5" fill="%s"/><text x="%d" y="%d" font-size="16">%s %.0f%%</text>' % (x + 5, y - 5, LANG_COLORS.get(name, '#6e7681'), x + 17, y, esc(name), 100 * v))
+    return '\n'.join(o + ['</svg>']) + '\n'
+
+
 def main():
     days = calendar(arg('--html'))
     f = facts(days)
     out = arg('--out', os.path.join(ROOT, 'assets'))
     os.makedirs(out, exist_ok=True)
     for name, t in THEMES.items():
-        for part, svg in (('banner', banner.banner(name, f['today'])), ('banner-phone', banner.banner_phone(name, f['today'])), ('card', card(f, t)), ('city', city(f, days, t))):
+        for part, svg in (('banner', banner.banner(name, f['today'])), ('banner-phone', banner.banner_phone(name, f['today'])), ('card', card(f, t)), ('card-phone', card_phone(f, t)), ('city', city(f, days, t)),
+                          ('city-phone', city_phone(f, days, t))):
             with open(os.path.join(out, '%s-%s.svg' % (part, name)), 'w', encoding='utf-8', newline='\n') as q:
                 q.write(svg)
     print(json.dumps(f, default=str, ensure_ascii=False))
