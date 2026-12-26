@@ -23,9 +23,9 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 
 <!-- latest -->
 - **Bot oynasi 2.8**, 26 Dec: a new chat view with its own voice player
+- [Shaxmat tahlili](https://github.com/burhoniddinoff/shaxmat-tahlili), 26 Dec: the source code is open
 - [Akuma Notch 0.45.2](https://github.com/burhoniddinoff/akuma-notch/releases/tag/v0.45.2), 26 Dec: window snapping, drawing on screenshots, the lock screen
 - [Berdim-oldim](https://t.me/BerdimOldimBot), 24 Dec: instalments, your own cash, a monthly report
-- [Shaxmat tahlili](https://shaxmat-tahlili.pages.dev), 23 Dec: short links that show the board
 - **Live Uzbek subtitles**, 22 Dec: the queue survives a restart
 <!-- /latest -->
 
@@ -80,9 +80,9 @@ A notch, a dock and desktop widgets for Windows in one program: music with synce
 
 ### [Shaxmat tahlili](https://shaxmat-tahlili.pages.dev)
 
-<p><img src="https://img.shields.io/badge/live-238636?style=flat-square" alt="live"></p>
+<p><img src="https://img.shields.io/badge/live-238636?style=flat-square" alt="live"> <img src="https://img.shields.io/badge/open_source-1F6FEB?style=flat-square" alt="open source"></p>
 
-Reviews chess.com and lichess games in the browser with no daily limit: every move gets a grade and mistakes are explained. In Uzbek, Russian and English.
+Reviews chess.com and lichess games in the browser with no daily limit: every move gets a grade and mistakes are explained. In Uzbek, Russian and English. [Source code](https://github.com/burhoniddinoff/shaxmat-tahlili).
 
 `JavaScript` `WebAssembly` `Stockfish`
 
