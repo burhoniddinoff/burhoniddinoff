@@ -11,30 +11,23 @@
 <a href="https://t.me/brxnw"><img src="https://img.shields.io/badge/Telegram-30363D?style=for-the-badge&amp;logo=telegram&amp;logoColor=26A5E4" alt="Telegram"></a>
 <a href="https://www.linkedin.com/in/brxnw/"><img src="https://img.shields.io/badge/LinkedIn-30363D?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iIzRDOUZFOCIgZD0iTTMgOWg0djEySDN6TTUgM2EyLjMgMi4zIDAgMSAxIDAgNC42QTIuMyAyLjMgMCAwIDEgNSAzek0xMCA5aDMuOHYxLjdjLjYtMSAxLjktMiAzLjktMiAzLjYwMCAwIDQuMzAwIDIuMzAwIDQuMzAwIDUuNDAwVjIxaC00di02LjIwMGMwLTEuNTAwIDAtMy0xLjkwMC0zUzE0IDEzLjMwMCAxNCAxNC43MDBWMjFoLTR6Ii8%2BPC9zdmc%2B" alt="LinkedIn"></a>
 <a href="mailto:burhoniddinoff@gmail.com"><img src="https://img.shields.io/badge/Gmail-30363D?style=for-the-badge&amp;logo=gmail&amp;logoColor=EA4335" alt="Gmail"></a>
-<a href="https://leetcode.com/brxnw/"><img src="https://img.shields.io/badge/LeetCode-30363D?style=for-the-badge&amp;logo=leetcode&amp;logoColor=FFA116" alt="LeetCode"></a>
-<a href="https://wakatime.com/@brxnw"><img src="https://img.shields.io/badge/WakaTime-30363D?style=for-the-badge&amp;logo=wakatime&amp;logoColor=FFFFFF" alt="WakaTime"></a>
 </p>
 
-I build Telegram bots, web apps and Windows tools that replace paper forms and manual data entry. I started with Android in 2022, and most of what I make today is in daily use at work.
-
-<p>
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme:light)" srcset="assets/card-phone-light.svg">
-  <source media="(max-width: 640px)" srcset="assets/card-phone-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/card-light.svg">
-  <img src="assets/card-dark.svg" width="100%" alt="Terminal card: location, languages, what changed this week and live GitHub numbers for the last year. Updated automatically every day.">
-</picture>
-</p>
+I build Telegram bots, web apps and Windows tools that replace paper forms and manual data entry. Most of them are in daily use at work.
 
 <table align="left">
 <tr>
-<td width="412" height="187" valign="top">
+<td width="412" height="257" valign="top">
 
-### Background
+### Latest
 
-- **2022**: first Android apps in Java, then Kotlin
-- **2024**: Jetpack Compose, Room, Hilt and Firebase, [source is public](#android)
-- **Since then**: bots, web apps and desktop tools, running on Linux servers I maintain
+<!-- latest -->
+- **Bot oynasi 2.8**, 26 Dec: a new chat view with its own voice player
+- [Akuma Notch 0.42.0](https://github.com/burhoniddinoff/akuma-notch/releases/tag/v0.42.0), 26 Dec: notch, dock and widgets for Windows
+- [Berdim-oldim](https://t.me/BerdimOldimBot), 24 Dec: instalments, your own cash, a monthly report
+- [Shaxmat tahlili](https://shaxmat-tahlili.pages.dev), 23 Dec: short links that show the board
+- **Live Uzbek subtitles**, 22 Dec: the queue survives a restart
+<!-- /latest -->
 
 </td>
 </tr>
@@ -42,13 +35,13 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 
 <table align="right">
 <tr>
-<td width="412" height="187" valign="top">
+<td width="412" height="257" valign="top">
 
-### Currently
+### Background
 
-- **Davomat**: Face ID attendance for a factory
-- **Akuma Notch**: a notch and dock for Windows
-- **Happy to discuss**: Telegram Mini Apps, Hikvision terminals, getting data out of PDFs
+- **2022**: first Android apps in Java
+- **2024**: Kotlin, Compose, Room and Hilt, [source is public](#stack-and-android)
+- **Now**: bots, web apps and desktop tools, on servers I maintain
 
 </td>
 </tr>
@@ -56,9 +49,7 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 
 <br clear="all">
 
-## Projects
-
-Most of these live in private repositories, so here is what each one does. All pictures use sample data.
+## Open to try
 
 <table>
 <tr>
@@ -73,7 +64,7 @@ Most of these live in private repositories, so here is what each one does. All p
 
 <p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/download-238636?style=flat-square" alt="download"></p>
 
-A notch, a dock and desktop widgets for Windows in one program: music with synced lyrics, a Today page with events, notes and a timer, clipboard history, text read from any picture on the screen, downloads, weather and a new wallpaper every day. Pictures, a video and the program are [in its own repository](https://github.com/burhoniddinoff/akuma-notch).
+A notch, a dock and desktop widgets for Windows in one program: music with synced lyrics, a Today page, clipboard history and text read from any picture. [Video and download](https://github.com/burhoniddinoff/akuma-notch).
 
 `C#` `WPF` `.NET 10`
 
@@ -83,17 +74,17 @@ A notch, a dock and desktop widgets for Windows in one program: music with synce
 
 <table align="left">
 <tr>
-<td width="412" valign="top">
+<td width="412" height="462" valign="top">
 
-<img src="assets/projects/davomat.jpg" width="100%" alt="Attendance dashboard with today's check-ins, sample data">
+<img src="assets/projects/shaxmat.jpg" width="100%" alt="Chess board with arrows on a mistake and its explanation">
 
-### Davomat
+### [Shaxmat tahlili](https://shaxmat-tahlili.pages.dev)
 
-<p><img src="https://img.shields.io/badge/300%2B_staff-238636?style=flat-square" alt="300+ staff"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
+<p><img src="https://img.shields.io/badge/live-238636?style=flat-square" alt="live"></p>
 
-Face ID attendance for a factory, in place of a paper log book. Hikvision terminals report every check-in to the server, which handles day, night and rotating shifts, timesheets, payroll hours and Telegram reports.
+Reviews chess.com and lichess games in the browser with no daily limit: every move gets a grade and mistakes are explained. In Uzbek, Russian and English.
 
-`FastAPI` `React` `SQLite` `Hikvision`
+`JavaScript` `WebAssembly` `Stockfish`
 
 </td>
 </tr>
@@ -101,17 +92,30 @@ Face ID attendance for a factory, in place of a paper log book. Hikvision termin
 
 <table align="right">
 <tr>
-<td width="412" valign="top">
+<td width="412" height="462" valign="top">
 
-<img src="assets/projects/production.jpg" width="100%" alt="A report and the ledger side by side, every row and the total match, sample data">
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/puzzle-light.svg">
+  <img src="assets/puzzle-dark.svg" width="260" alt="Chess puzzle of the day">
+</picture>
+</p>
 
-### Production records
+### Puzzle of the day
 
-<p><img src="https://img.shields.io/badge/runs_every_day-238636?style=flat-square" alt="runs every day"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
+<!-- puzzle -->
+White to move, mate in two. Rated 1094 on lichess.
 
-Daily production, transfers and invoices are read from Telegram PDFs and Google Sheets and entered into the accounting system. Every document is read back and compared with its source.
+<details>
+<summary>Answer</summary>
+<br>
 
-`Python` `PowerShell` `OData` `Google Sheets`
+`1. Bxg7+ Kxg7 2. Qh6#`
+
+</details>
+
+[See the whole game in Shaxmat tahlili](https://shaxmat-tahlili.pages.dev/#g=1.WyIiLCIiLCIiLCIiLCIiLCIiLCIiLCIiXQ.DAc0CUYFfgsVCfMKZAUtB4EEnASLBLoHAgUwCsMCXgVOBbkKVQc9DYUD-wyEALwPzwdxCEIAeA7fCWEGkgbqDl0JcwmDAf4PCwM7C04F9wuGB70PhwGyCBUH5QnMAuwGxgGnB9QLHgc&p=52)
+<!-- /puzzle -->
 
 </td>
 </tr>
@@ -123,15 +127,15 @@ Daily production, transfers and invoices are read from Telegram PDFs and Google 
 <tr>
 <td width="412" valign="top">
 
-<img src="assets/projects/shaxmat.jpg" width="100%" alt="Chess board with arrows on a mistake and its explanation">
+<img src="assets/projects/berdim.jpg" width="100%" alt="Balance and an instalment plan in the Mini App on two phones, sample data">
 
-### [Shaxmat tahlili](https://shaxmat-tahlili.pages.dev)
+### [Berdim-oldim](https://t.me/BerdimOldimBot)
 
-<p><img src="https://img.shields.io/badge/live-238636?style=flat-square" alt="live"></p>
+<p><img src="https://img.shields.io/badge/in_production-238636?style=flat-square" alt="in production"></p>
 
-Chess game review in the browser with no daily limit. Stockfish 19 runs on WebAssembly, grades every move and explains the mistakes. Games come from chess.com or lichess, in Uzbek or Russian, and it installs like an app.
+A debt ledger written in plain sentences, with instalments, reminders and a monthly report.
 
-`JavaScript` `WebAssembly` `Stockfish` `Cloudflare Pages`
+`Python` `Telegram Mini App` `SQLite`
 
 </td>
 </tr>
@@ -147,7 +151,7 @@ Chess game review in the browser with no daily limit. Stockfish 19 runs on WebAs
 
 <p><img src="https://img.shields.io/badge/client_project-1F6FEB?style=flat-square" alt="client project"></p>
 
-A clothing store inside Telegram with sections, stock by size and order numbers. Cancelled orders return to stock automatically, and the owner manages everything from an admin panel.
+A clothing store inside Telegram with stock by size, orders and an admin panel.
 
 `aiogram` `Telegram Mini App` `SQLite`
 
@@ -157,19 +161,23 @@ A clothing store inside Telegram with sections, stock by size and order numbers.
 
 <br clear="all">
 
+## In private repositories
+
+All pictures use sample data.
+
 <table align="left">
 <tr>
-<td width="412" valign="top">
+<td width="412" height="440" valign="top">
 
-<img src="assets/projects/bot.jpg" width="100%" alt="Bot oynasi window: list of people on the left, a conversation on the right, sample data">
+<img src="assets/projects/davomat.jpg" width="100%" alt="Attendance dashboard with today's check-ins, sample data">
 
-### Bot oynasi
+### Davomat
 
-<p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
+<p><img src="https://img.shields.io/badge/300%2B_staff-238636?style=flat-square" alt="300+ staff"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
 
-A Windows app for running a Telegram bot. Every conversation is in one window: replies, photos, voice messages and polls, with search, saved answers, a list of unanswered chats and statistics.
+Face ID attendance for a factory in place of a paper log book: day, night and rotating shifts, timesheets and payroll hours.
 
-`Python` `Telethon` `WebView2` `C#`
+`FastAPI` `React` `SQLite` `Hikvision`
 
 </td>
 </tr>
@@ -177,17 +185,17 @@ A Windows app for running a Telegram bot. Every conversation is in one window: r
 
 <table align="right">
 <tr>
-<td width="412" valign="top">
+<td width="412" height="440" valign="top">
 
-<img src="assets/projects/berdim.jpg" width="100%" alt="Balance and an instalment plan in the Mini App on two phones, sample data">
+<img src="assets/projects/production.jpg" width="100%" alt="A report and the ledger side by side, every row and the total match, sample data">
 
-### [Berdim-oldim](https://t.me/BerdimOldimBot)
+### Production records
 
-<p><img src="https://img.shields.io/badge/in_production-238636?style=flat-square" alt="in production"></p>
+<p><img src="https://img.shields.io/badge/runs_every_day-238636?style=flat-square" alt="runs every day"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
 
-A debt ledger in Telegram, written in plain sentences. It splits a debt into instalments, reminds on the due date, counts your own cash at your own exchange rate and sends a monthly report and an Excel file.
+Reads daily reports from PDFs and Google Sheets, enters them into the accounting system, then reads every document back and compares.
 
-`Python` `Telegram Mini App` `SQLite`
+`Python` `PowerShell` `C#` `OData`
 
 </td>
 </tr>
@@ -197,17 +205,17 @@ A debt ledger in Telegram, written in plain sentences. It splits a debt into ins
 
 <table align="left">
 <tr>
-<td width="412" valign="top">
+<td width="412" height="440" valign="top">
 
-<img src="assets/projects/subtitles.jpg" width="100%" alt="Uzbek subtitle over a drawn night scene, the heard English line above">
+<img src="assets/projects/bot.jpg" width="100%" alt="Bot oynasi window: list of people on the left, a conversation on the right, sample data">
 
-### Live Uzbek subtitles
+### Bot oynasi
 
-<p><img src="https://img.shields.io/badge/local_GPU-1F6FEB?style=flat-square" alt="local GPU"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
+<p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
 
-Listens to the computer's audio and shows translated Uzbek subtitles over the screen in near real time. It also writes `.srt` files for videos.
+A Windows app for running a Telegram bot: conversations, saved answers, unanswered chats and statistics in one window.
 
-`Python` `Whisper` `NLLB-200` `CUDA`
+`Python` `Telethon` `WebView2` `C#`
 
 </td>
 </tr>
@@ -215,17 +223,17 @@ Listens to the computer's audio and shows translated Uzbek subtitles over the sc
 
 <table align="right">
 <tr>
-<td width="412" valign="top">
+<td width="412" height="440" valign="top">
 
-<img src="assets/projects/warehouse.jpg" width="100%" alt="Stock balance table drawn by the app, sample data">
+<img src="assets/projects/subtitles.jpg" width="100%" alt="Uzbek subtitle over a drawn night scene, the heard English line above">
 
-### Warehouse tools
+### Live Uzbek subtitles
 
-<p><img src="https://img.shields.io/badge/no_install-1F6FEB?style=flat-square" alt="no install"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
+<p><img src="https://img.shields.io/badge/local_GPU-1F6FEB?style=flat-square" alt="local GPU"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
 
-Two portable Windows apps. One turns stock balances into ready-made pictures, the other exports accounting data to Excel.
+Listens to the computer's audio and shows translated Uzbek subtitles over the screen in near real time.
 
-`Python` `C#` `OData` `Excel`
+`Python` `Whisper` `NLLB-200` `CUDA`
 
 </td>
 </tr>
@@ -261,6 +269,15 @@ The same steps run every working day. If the totals do not match, nothing is wri
 
 <p>
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme:light)" srcset="assets/card-phone-light.svg">
+  <source media="(max-width: 640px)" srcset="assets/card-phone-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/card-light.svg">
+  <img src="assets/card-dark.svg" width="100%" alt="Terminal card: location, languages and live GitHub numbers for the last year. Updated automatically every day.">
+</picture>
+</p>
+
+<p>
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme:light)" srcset="assets/city-phone-light.svg">
   <source media="(max-width: 640px)" srcset="assets/city-phone-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/city-light.svg">
@@ -268,14 +285,28 @@ The same steps run every working day. If the totals do not match, nothing is wri
 </picture>
 </p>
 
-## Working principles
+## Stack and Android
 
-- **Automate the repeated part.** Data that already exists somewhere should not be typed again.
-- **Verify against the source.** Every automatic entry is read back and compared.
-- **Plan for failure.** Services are monitored and backed up daily.
-- **Keep changes small.** Each one is its own commit.
+<details>
+<summary><b>Eight public Android apps</b></summary>
+<br>
 
-## Stack
+| Project | What it is | Built with |
+|---|---|---|
+| [AsaxiyBookCompose](https://github.com/burhoniddinoff/AsaxiyBookCompose) | Books and audiobooks app | Jetpack Compose, Room, Hilt, Voyager |
+| [MusicAppService](https://github.com/burhoniddinoff/MusicAppService) | Music player with a background playback service | Kotlin |
+| [EducationAppMVVM](https://github.com/burhoniddinoff/EducationAppMVVM) | Course and group manager with attendance | Kotlin, Room, MVVM |
+| [Dictionary](https://github.com/burhoniddinoff/Dictionary) | Dictionary with saved words | Kotlin, Room |
+| [2048-app](https://github.com/burhoniddinoff/2048-app) | The 2048 puzzle game | Kotlin, Room |
+| [Puzzle15](https://github.com/burhoniddinoff/Puzzle15) | 15 puzzle game with statistics | Java |
+| [Quiz-App](https://github.com/burhoniddinoff/Quiz-App) | Quiz app | Java |
+| [InfoFootballApp](https://github.com/burhoniddinoff/InfoFootballApp) | Football clubs app | Java |
+
+</details>
+
+<details>
+<summary><b>What I work with</b></summary>
+<br>
 
 <table>
 <tr>
@@ -316,25 +347,8 @@ The same steps run every working day. If the totals do not match, nothing is wri
 </tr>
 </table>
 
-## Android
-
-<details>
-<summary><b>Eight public Android apps</b></summary>
-<br>
-
-| Project | What it is | Built with |
-|---|---|---|
-| [AsaxiyBookCompose](https://github.com/burhoniddinoff/AsaxiyBookCompose) | Books and audiobooks app | Jetpack Compose, Room, Hilt, Voyager |
-| [MusicAppService](https://github.com/burhoniddinoff/MusicAppService) | Music player with a background playback service | Kotlin |
-| [EducationAppMVVM](https://github.com/burhoniddinoff/EducationAppMVVM) | Course and group manager with attendance | Kotlin, Room, MVVM |
-| [Dictionary](https://github.com/burhoniddinoff/Dictionary) | Dictionary with saved words | Kotlin, Room |
-| [2048-app](https://github.com/burhoniddinoff/2048-app) | The 2048 puzzle game | Kotlin, Room |
-| [Puzzle15](https://github.com/burhoniddinoff/Puzzle15) | 15 puzzle game with statistics | Java |
-| [Quiz-App](https://github.com/burhoniddinoff/Quiz-App) | Quiz app | Java |
-| [InfoFootballApp](https://github.com/burhoniddinoff/InfoFootballApp) | Football clubs app | Java |
-
 </details>
 
 <br>
 
-<p align="center"><sub>The banner and cards are SVG drawn by the <a href="tools">Python scripts</a> in this repository.</sub></p>
+<p align="center"><sub>The banner, the cards and the chess board are SVG drawn by the <a href="tools">Python scripts</a> in this repository.</sub></p>
