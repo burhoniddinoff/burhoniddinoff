@@ -125,17 +125,17 @@ White to move, mate in two. Rated 1094 on lichess.
 
 <table align="left">
 <tr>
-<td width="412" valign="top">
+<td width="412" height="440" valign="top">
 
-<img src="assets/projects/berdim.jpg" width="100%" alt="Balance and an instalment plan in the Mini App on two phones, sample data">
+<img src="assets/projects/bot.jpg" width="100%" alt="Bot oynasi window: list of people on the left, a conversation on the right, sample data">
 
-### [Berdim-oldim](https://t.me/BerdimOldimBot)
+### [Bot oynasi](https://github.com/burhoniddinoff/bot-window)
 
-<p><img src="https://img.shields.io/badge/in_production-238636?style=flat-square" alt="in production"></p>
+<p><img src="https://img.shields.io/badge/download-238636?style=flat-square" alt="download"> <img src="https://img.shields.io/badge/open_source-1F6FEB?style=flat-square" alt="open source"></p>
 
-A debt ledger written in plain sentences, with instalments, reminders and a monthly report.
+A Windows app for running a Telegram bot: conversations, saved answers, unanswered chats and statistics in one window. [Download](https://github.com/burhoniddinoff/bot-window/releases/latest).
 
-`Python` `Telegram Mini App` `SQLite`
+`Python` `Telethon` `WebView2` `C#`
 
 </td>
 </tr>
@@ -143,7 +143,83 @@ A debt ledger written in plain sentences, with instalments, reminders and a mont
 
 <table align="right">
 <tr>
-<td width="412" valign="top">
+<td width="412" height="440" valign="top">
+
+<img src="assets/projects/office.jpg" width="100%" alt="A building in cross-section: every floor is a computer and every person at a desk is a session, sample data">
+
+### [Claude office](https://github.com/burhoniddinoff/claude-office)
+
+<p><img src="https://img.shields.io/badge/open_source-1F6FEB?style=flat-square" alt="open source"></p>
+
+Claude Code sessions from all your computers as people in one building: who is working, who has a question and who is resting.
+
+`Node.js` `JavaScript` `Three.js`
+
+</td>
+</tr>
+</table>
+
+<br clear="all">
+
+<table align="left">
+<tr>
+<td width="412" height="440" valign="top">
+
+<img src="assets/projects/subtitles.jpg" width="100%" alt="Uzbek subtitle over a drawn night scene, the heard English line above">
+
+### [Live Uzbek subtitles](https://github.com/burhoniddinoff/uzbek-subtitles)
+
+<p><img src="https://img.shields.io/badge/open_source-1F6FEB?style=flat-square" alt="open source"> <img src="https://img.shields.io/badge/local_GPU-1F6FEB?style=flat-square" alt="local GPU"></p>
+
+Listens to the computer's audio and shows translated Uzbek subtitles over the screen in near real time.
+
+`Python` `Whisper` `NLLB-200` `CUDA`
+
+</td>
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td width="412" height="440" valign="top">
+
+<img src="assets/projects/berdim.jpg" width="100%" alt="Balance and an instalment plan in the Mini App on two phones, sample data">
+
+### [Berdim-oldim](https://t.me/BerdimOldimBot)
+
+<p><img src="https://img.shields.io/badge/in_production-238636?style=flat-square" alt="in production"> <img src="https://img.shields.io/badge/open_source-1F6FEB?style=flat-square" alt="open source"></p>
+
+A debt ledger written in plain sentences, with instalments, reminders and a monthly report. [Source code](https://github.com/burhoniddinoff/qarzbot).
+
+`Python` `Telegram Mini App` `SQLite`
+
+</td>
+</tr>
+</table>
+
+<br clear="all">
+
+<table align="left">
+<tr>
+<td width="412" height="440" valign="top">
+
+<img src="assets/projects/site.jpg" width="100%" alt="The AKUMA website on a computer and on a phone">
+
+### [AKUMA](https://akuma-uz.pages.dev/?lang=en)
+
+<p><img src="https://img.shields.io/badge/live-238636?style=flat-square" alt="live"></p>
+
+My work in one place: what was done by hand before, what does it now and how. In Uzbek, Russian and English.
+
+`HTML` `CSS` `JavaScript`
+
+</td>
+</tr>
+</table>
+
+<table align="right">
+<tr>
+<td width="412" height="440" valign="top">
 
 <img src="assets/projects/sale.jpg" width="100%" alt="Product page and admin panel of the store on two phones, sample data">
 
@@ -203,43 +279,6 @@ Reads daily reports from PDFs and Google Sheets, enters them into the accounting
 
 <br clear="all">
 
-<table align="left">
-<tr>
-<td width="412" height="440" valign="top">
-
-<img src="assets/projects/bot.jpg" width="100%" alt="Bot oynasi window: list of people on the left, a conversation on the right, sample data">
-
-### Bot oynasi
-
-<p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
-
-A Windows app for running a Telegram bot: conversations, saved answers, unanswered chats and statistics in one window.
-
-`Python` `Telethon` `WebView2` `C#`
-
-</td>
-</tr>
-</table>
-
-<table align="right">
-<tr>
-<td width="412" height="440" valign="top">
-
-<img src="assets/projects/subtitles.jpg" width="100%" alt="Uzbek subtitle over a drawn night scene, the heard English line above">
-
-### Live Uzbek subtitles
-
-<p><img src="https://img.shields.io/badge/local_GPU-1F6FEB?style=flat-square" alt="local GPU"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
-
-Listens to the computer's audio and shows translated Uzbek subtitles over the screen in near real time.
-
-`Python` `Whisper` `NLLB-200` `CUDA`
-
-</td>
-</tr>
-</table>
-
-<br clear="all">
 
 ## From report to ledger
 
