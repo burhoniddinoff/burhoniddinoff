@@ -288,7 +288,7 @@ The same steps run every working day. If the totals do not match, nothing is wri
 ## Stack and Android
 
 <details>
-<summary><b>Eight public Android apps</b></summary>
+<summary><b>Three public Android apps</b></summary>
 <br>
 
 | Project | What it is | Built with |
@@ -296,11 +296,6 @@ The same steps run every working day. If the totals do not match, nothing is wri
 | [AsaxiyBookCompose](https://github.com/burhoniddinoff/AsaxiyBookCompose) | Books and audiobooks app | Jetpack Compose, Room, Hilt, Voyager |
 | [MusicAppService](https://github.com/burhoniddinoff/MusicAppService) | Music player with a background playback service | Kotlin |
 | [EducationAppMVVM](https://github.com/burhoniddinoff/EducationAppMVVM) | Course and group manager with attendance | Kotlin, Room, MVVM |
-| [Dictionary](https://github.com/burhoniddinoff/Dictionary) | Dictionary with saved words | Kotlin, Room |
-| [2048-app](https://github.com/burhoniddinoff/2048-app) | The 2048 puzzle game | Kotlin, Room |
-| [Puzzle15](https://github.com/burhoniddinoff/Puzzle15) | 15 puzzle game with statistics | Java |
-| [Quiz-App](https://github.com/burhoniddinoff/Quiz-App) | Quiz app | Java |
-| [InfoFootballApp](https://github.com/burhoniddinoff/InfoFootballApp) | Football clubs app | Java |
 
 </details>
 
