@@ -9,10 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from puzzle import ROOT, block
 
 USER, SHOW = 'burhoniddinoff', 5
-RELEASES = {'akuma-notch': ('notch, dock and widgets for Windows', "Windows uchun notch, dok va vidjetlar"),
-            'bot-window': ('a Windows app for running a Telegram bot', "Telegram botni boshqarish uchun Windows ilovasi")}
-NEWS = {'akuma-notch v0.45.2': ('window snapping, drawing on screenshots, the lock screen', "oynani joylash, skrinshotga chizish, qulf ekrani"),
-        'bot-window v2.8.0': ('a free download, a new chat view with a voice player', "bepul yuklab olinadi, yangi suhbat ko'rinishi va ovoz pleyeri")}  # what a release brought; without an entry the line says what the program is
+RELEASES = {'bot-window': ('a Windows app for running a Telegram bot', "Telegram botni boshqarish uchun Windows ilovasi")}
+NEWS = {'bot-window v2.8.0': ('a free download, a new chat view with a voice player', "bepul yuklab olinadi, yangi suhbat ko'rinishi va ovoz pleyeri")}  # what a release brought; without an entry the line says what the program is
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 
