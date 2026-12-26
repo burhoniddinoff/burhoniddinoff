@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""O'zgarmaydigan rasmlar: assets/banner-*.svg (manzara, tools/scene.py) va assets/flow-*.svg.
-Bir marta yig'iladi: python3 tools/banner.py
+"""assets/banner-*.svg (manzara, tools/scene.py) va assets/flow-*.svg (sxema).
+Bannerni har kuni profile_card.py sanaga qarab chizadi, sxema o'zgarmaydi: python3 tools/banner.py
 """
-import os
+import datetime, os
 from scene import scene, W, H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,8 +27,9 @@ def rotate(i, n, each=3):
     return '<animate attributeName="opacity" dur="%ds" repeatCount="indefinite" keyTimes="%s" values="%s"/>' % (n * each, ';'.join('%.4g' % k for k in kt), ';'.join(map(str, v)))
 
 
-def banner(name):
-    defs, art, p = scene(name)
+def banner(name, day):
+    """Dekabr-fevralda qishki manzara, qolgan paytda olcha gulbarglari (yoz va kuz hali chizilmagan)."""
+    defs, art, p = scene(name, day.month in (12, 1, 2))
     roles = ''.join('<text x="50" y="160" class="r" opacity="%d">%s%s</text>' % (i == 0, r, rotate(i, len(ROLES))) for i, r in enumerate(ROLES))
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="Abdulqodir. %s.">'
             '<defs>%s<clipPath id="fr"><rect width="%d" height="%d" rx="14"/></clipPath></defs>'
@@ -69,9 +70,10 @@ def flow(name):
 
 
 if __name__ == '__main__':
+    today = datetime.date.today()
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     for name in ('dark', 'light'):
-        for part, make in (('banner', banner), ('flow', flow)):
+        for part, make in (('banner', lambda n: banner(n, today)), ('flow', flow)):
             q = os.path.join(ROOT, 'assets', '%s-%s.svg' % (part, name))
             open(q, 'w', encoding='utf-8', newline='\n').write(make(name))
             print(q, os.path.getsize(q))
