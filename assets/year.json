@@ -1,0 +1,45 @@
+{
+ "year": 2026,
+ "months": {
+  "Aug": [
+   [
+    "Production records",
+    "factory reports go into the ledger by script"
+   ]
+  ],
+  "Oct": [
+   [
+    "Davomat",
+    "Face ID attendance"
+   ],
+   [
+    "Live subtitles",
+    "Uzbek text over any video"
+   ],
+   [
+    "Andijon Sale",
+    "a store in Telegram"
+   ]
+  ],
+  "Nov": [
+   [
+    "Shaxmat tahlili",
+    "chess game review"
+   ]
+  ],
+  "Dec": [
+   [
+    "Berdim-oldim",
+    "a debt ledger bot"
+   ],
+   [
+    "Akuma Notch",
+    "notch and dock for Windows"
+   ],
+   [
+    "Bot oynasi",
+    "desktop client for bots"
+   ]
+  ]
+ }
+}

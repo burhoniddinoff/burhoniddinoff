@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-label="2026, August to December. August: Production records, factory reports go into the ledger by script. October: Davomat, Face ID attendance; Live subtitles, Uzbek text over any video; Andijon Sale, a store in Telegram. November: Shaxmat tahlili, chess game review. December: Berdim-oldim, a debt ledger bot; Akuma Notch, notch and dock for Windows; Bot oynasi, desktop client for bots.">
+<style>text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#e6edf3}.m{fill:#8b949e}.a{fill:#58a6ff}.g{fill:#3fb950}.k{fill:#ffa657}.b{font-weight:600}</style>
+<rect x=".5" y=".5" width="899" height="389" rx="12" fill="#0d1117" stroke="#30363d"/>
+<defs><linearGradient id="yg" x1="0" x2="1"><stop offset="0" stop-color="#7d58ad"/><stop offset="1" stop-color="#f7a981"/></linearGradient></defs>
+<text x="24" y="88" font-size="72" style="fill:url(#yg);font-weight:800">2026</text>
+<text x="872" y="58" font-size="14" text-anchor="end">what I built, month by month</text><text x="872" y="82" font-size="13" class="m" text-anchor="end">August to December</text>
+<path d="M28 146H872" stroke="#3d444d" stroke-width="2"/>
+<circle cx="36.0" cy="146" r="7" fill="#443c86" stroke="#0d1117" stroke-width="3"/><text x="29.0" y="130" font-size="14" class="b">Aug</text>
+<rect x="28.0" y="166" width="200.5" height="198.5" rx="10" fill="#161b22"/><rect x="28.0" y="166" width="200.5" height="4" rx="2" fill="#443c86"/>
+<text x="41.0" y="194.0" font-size="13" class="b">Production records</text>
+<text x="41.0" y="213.5" font-size="13" class="m">factory reports go</text>
+<text x="41.0" y="233.0" font-size="13" class="m">into the ledger by</text>
+<text x="41.0" y="252.5" font-size="13" class="m">script</text>
+<circle cx="250.5" cy="146" r="7" fill="#7d58ad" stroke="#0d1117" stroke-width="3"/><text x="243.5" y="130" font-size="14" class="b">Oct</text>
+<rect x="242.5" y="166" width="200.5" height="198.5" rx="10" fill="#161b22"/><rect x="242.5" y="166" width="200.5" height="4" rx="2" fill="#7d58ad"/>
+<text x="255.5" y="194.0" font-size="13" class="b">Davomat</text>
+<text x="255.5" y="213.5" font-size="13" class="m">Face ID attendance</text>
+<text x="255.5" y="241.0" font-size="13" class="b">Live subtitles</text>
+<text x="255.5" y="260.5" font-size="13" class="m">Uzbek text over any</text>
+<text x="255.5" y="280.0" font-size="13" class="m">video</text>
+<text x="255.5" y="307.5" font-size="13" class="b">Andijon Sale</text>
+<text x="255.5" y="327.0" font-size="13" class="m">a store in Telegram</text>
+<circle cx="465.0" cy="146" r="7" fill="#cc6f9c" stroke="#0d1117" stroke-width="3"/><text x="458.0" y="130" font-size="14" class="b">Nov</text>
+<rect x="457.0" y="166" width="200.5" height="198.5" rx="10" fill="#161b22"/><rect x="457.0" y="166" width="200.5" height="4" rx="2" fill="#cc6f9c"/>
+<text x="470.0" y="194.0" font-size="13" class="b">Shaxmat tahlili</text>
+<text x="470.0" y="213.5" font-size="13" class="m">chess game review</text>
+<circle cx="679.5" cy="146" r="7" fill="#f7a981" stroke="#0d1117" stroke-width="3"/><text x="672.5" y="130" font-size="14" class="b">Dec</text>
+<rect x="671.5" y="166" width="200.5" height="198.5" rx="10" fill="#161b22"/><rect x="671.5" y="166" width="200.5" height="4" rx="2" fill="#f7a981"/>
+<text x="684.5" y="194.0" font-size="13" class="b">Berdim-oldim</text>
+<text x="684.5" y="213.5" font-size="13" class="m">a debt ledger bot</text>
+<text x="684.5" y="241.0" font-size="13" class="b">Akuma Notch</text>
+<text x="684.5" y="260.5" font-size="13" class="m">notch and dock for</text>
+<text x="684.5" y="280.0" font-size="13" class="m">Windows</text>
+<text x="684.5" y="307.5" font-size="13" class="b">Bot oynasi</text>
+<text x="684.5" y="327.0" font-size="13" class="m">desktop client for</text>
+<text x="684.5" y="346.5" font-size="13" class="m">bots</text>
+</svg>

@@ -165,6 +165,17 @@ The same steps run every working day. If the totals do not match, nothing is wri
 </picture>
 </p>
 
+## 2026
+
+<p>
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme:light)" srcset="assets/year-phone-light.svg">
+  <source media="(max-width: 640px)" srcset="assets/year-phone-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/year-light.svg">
+  <img src="assets/year-dark.svg" width="100%" alt="What I built in 2026, month by month: production records, Davomat, live subtitles, Andijon Sale, Shaxmat tahlili, Berdim-oldim, Akuma Notch and Bot oynasi.">
+</picture>
+</p>
+
 ## Activity
 
 <p>

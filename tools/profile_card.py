@@ -3,13 +3,14 @@
   assets/banner-*.svg  fasl manzarasi (tools/banner.py), sanaga qarab o'zi almashadi
   assets/card-*.svg    terminal karta: ASCII personaj, tanishuv, o'tgan hafta, jonli raqamlar
   assets/city-*.svg    so'nggi haftalar 3D shahar + tillar ulushi
+  assets/year-*.svg    yil bitta rasmda
 Hammasining telefon uchun alohida chizilgan *-phone-*.svg nusxasi bor: keng rasm telefonda uch baravar kichrayib, o'qilmaydi.
 Manba: GitHub'ning o'z hissa kalendari (private hissalar soni ham kiradi) va assets/ dagi json'lar:
   lang.json, projects.json  kod hajmi va o'zgargan loyihalar, haftada bir yangilanadi (yopiq repolar ham hisobda)
-  week.json                 qo'lda yoziladi; eskirgan hafta kartadan o'zi tushib qoladi
+  week.json, year.json      qo'lda yoziladi; eskirgan hafta kartadan o'zi tushib qoladi
 python3 tools/profile_card.py [--html contributions.html] [--out assets]
 """
-import datetime, html as H, json, math, os, re, sys, urllib.request
+import datetime, html as H, json, math, os, re, sys, textwrap, urllib.request
 import banner
 
 USER = 'burhoniddinoff'
@@ -333,6 +334,78 @@ def city_phone(f, days, t):
     return '\n'.join(o + ['</svg>']) + '\n'
 
 
+# ---------- yil ----------
+FULL = dict(zip(MONTHS, 'January February March April May June July August September October November December'.split()))
+
+
+def year_data():
+    """Faqat yozilgan oylar: [(oy, [(nom, izoh)])]"""
+    y = load('year')
+    ms = [(m, [tuple(x) for x in y['months'][m]]) for m in MONTHS if y['months'].get(m)]
+    label = '%d, %s to %s. %s' % (y['year'], FULL[ms[0][0]], FULL[ms[-1][0]], ' '.join('%s: %s.' % (FULL[m], '; '.join('%s, %s' % x for x in q)) for m, q in ms))
+    return y['year'], ms, label
+
+
+def gradient(t):
+    return '<defs><linearGradient id="yg" x1="0" x2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>' % (t['levels'][2], t['hero'])
+
+
+def mark(t, i, n):
+    """Oy rangi: yil boshidan oxiriga qarab isiydi."""
+    return t['levels'][1 + min(3, round(3 * i / max(1, n - 1)))]
+
+
+def entry(q, x, y, chars, fs, t):
+    """Oydagi ishlar: nomi qalin, izohi ostida. Qaytaradi: (svg, oxirgi y)"""
+    o, step = [], fs * 1.5
+    for name, text in q:
+        o.append('<text x="%.1f" y="%.1f" font-size="%s" class="b">%s</text>' % (x, y, fs, esc(name)))
+        for line in textwrap.wrap(text, chars):
+            y += step
+            o.append('<text x="%.1f" y="%.1f" font-size="%s" class="m">%s</text>' % (x, y, fs, esc(line)))
+        y += step + 8
+    return o, y - step - 8
+
+
+def year(t):
+    y0, ms, label = year_data()
+    W, gap, n = 900, 14, len(ms)
+    per = n if n <= 5 else (n + 1) // 2
+    cw = (W - 56 - gap * (per - 1)) / per
+    chars, top, body = int((cw - 26) / 7.9), 146, []
+    for r in range(0, n, per):
+        line, low = ms[r:r + per], 0
+        cells = [entry(q, 28 + i * (cw + gap) + 13, top + 48, chars, 13, t) for i, (m, q) in enumerate(line)]
+        low = max(y for _, y in cells) + 18
+        body.append('<path d="M28 %dH872" stroke="%s" stroke-width="2"/>' % (top, t['dots']))
+        for i, (m, q) in enumerate(line):
+            x, c = 28 + i * (cw + gap), mark(t, r + i, n)
+            body.append('<circle cx="%.1f" cy="%d" r="7" fill="%s" stroke="%s" stroke-width="3"/><text x="%.1f" y="%d" font-size="14" class="b">%s</text>' % (x + 8, top, c, t['bg'], x + 1, top - 16, m))
+            body.append('<rect x="%.1f" y="%d" width="%.1f" height="%.1f" rx="10" fill="%s"/><rect x="%.1f" y="%d" width="%.1f" height="4" rx="2" fill="%s"/>' % (x, top + 20, cw, low - top - 20, t['panel'], x, top + 20, cw, c))
+            body += cells[i][0]
+        top = low + 50
+    Hh = int(top - 50 + 26)
+    o = frame(t, W, Hh, label) + [gradient(t), '<text x="24" y="88" font-size="72" style="fill:url(#yg);font-weight:800">%d</text>' % y0,
+        '<text x="872" y="58" font-size="14" text-anchor="end">what I built, month by month</text><text x="872" y="82" font-size="13" class="m" text-anchor="end">%s to %s</text>' % (FULL[ms[0][0]], FULL[ms[-1][0]])]
+    return '\n'.join(o + body + ['</svg>']) + '\n'
+
+
+def year_phone(t):
+    y0, ms, label = year_data()
+    y, body, dots = 132, [], []
+    for i, (m, q) in enumerate(ms):
+        dots.append('<circle cx="30" cy="%.1f" r="7" fill="%s" stroke="%s" stroke-width="3"/>' % (y - 5, mark(t, i, len(ms)), t['bg']))
+        body.append('<text x="48" y="%.1f" font-size="16" class="b">%s</text>' % (y, m))
+        o, y = entry(q, 100, y, 28, 16, t)
+        body += o
+        y += 40
+    Hh = int(y - 40 + 26)
+    o = frame(t, 400, Hh, label) + [gradient(t), '<text x="18" y="78" font-size="60" style="fill:url(#yg);font-weight:800">%d</text>' % y0,
+        '<text x="378" y="50" font-size="14" text-anchor="end">month by month</text><text x="378" y="72" font-size="14" class="m" text-anchor="end">%s to %s</text>' % (ms[0][0], ms[-1][0]),
+        '<path d="M30 127V%.1f" stroke="%s" stroke-width="2"/>' % (Hh - 24, t['dots'])]
+    return '\n'.join(o + dots + body + ['</svg>']) + '\n'
+
+
 def main():
     days = calendar(arg('--html'))
     f = facts(days)
@@ -340,7 +413,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     for name, t in THEMES.items():
         for part, svg in (('banner', banner.banner(name, f['today'])), ('banner-phone', banner.banner_phone(name, f['today'])), ('card', card(f, t)), ('card-phone', card_phone(f, t)), ('city', city(f, days, t)),
-                          ('city-phone', city_phone(f, days, t))):
+                          ('city-phone', city_phone(f, days, t)), ('year', year(t)), ('year-phone', year_phone(t))):
             with open(os.path.join(out, '%s-%s.svg' % (part, name)), 'w', encoding='utf-8', newline='\n') as q:
                 q.write(svg)
     print(json.dumps(f, default=str, ensure_ascii=False))

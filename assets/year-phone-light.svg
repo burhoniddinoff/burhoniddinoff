@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="622" viewBox="0 0 400 622" role="img" aria-label="2026, August to December. August: Production records, factory reports go into the ledger by script. October: Davomat, Face ID attendance; Live subtitles, Uzbek text over any video; Andijon Sale, a store in Telegram. November: Shaxmat tahlili, chess game review. December: Berdim-oldim, a debt ledger bot; Akuma Notch, notch and dock for Windows; Bot oynasi, desktop client for bots.">
+<style>text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#1f2328}.m{fill:#59636e}.a{fill:#0969da}.g{fill:#1a7f37}.k{fill:#953800}.b{font-weight:600}</style>
+<rect x=".5" y=".5" width="399" height="621" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<defs><linearGradient id="yg" x1="0" x2="1"><stop offset="0" stop-color="#9a86dd"/><stop offset="1" stop-color="#c2255c"/></linearGradient></defs>
+<text x="18" y="78" font-size="60" style="fill:url(#yg);font-weight:800">2026</text>
+<text x="378" y="50" font-size="14" text-anchor="end">month by month</text><text x="378" y="72" font-size="14" class="m" text-anchor="end">Aug to Dec</text>
+<path d="M30 127V598.0" stroke="#c4ccd4" stroke-width="2"/>
+<circle cx="30" cy="127.0" r="7" fill="#c5bdf0" stroke="#ffffff" stroke-width="3"/>
+<circle cx="30" cy="215.0" r="7" fill="#9a86dd" stroke="#ffffff" stroke-width="3"/>
+<circle cx="30" cy="391.0" r="7" fill="#c868a6" stroke="#ffffff" stroke-width="3"/>
+<circle cx="30" cy="455.0" r="7" fill="#e8637c" stroke="#ffffff" stroke-width="3"/>
+<text x="48" y="132.0" font-size="16" class="b">Aug</text>
+<text x="100.0" y="132.0" font-size="16" class="b">Production records</text>
+<text x="100.0" y="156.0" font-size="16" class="m">factory reports go into the</text>
+<text x="100.0" y="180.0" font-size="16" class="m">ledger by script</text>
+<text x="48" y="220.0" font-size="16" class="b">Oct</text>
+<text x="100.0" y="220.0" font-size="16" class="b">Davomat</text>
+<text x="100.0" y="244.0" font-size="16" class="m">Face ID attendance</text>
+<text x="100.0" y="276.0" font-size="16" class="b">Live subtitles</text>
+<text x="100.0" y="300.0" font-size="16" class="m">Uzbek text over any video</text>
+<text x="100.0" y="332.0" font-size="16" class="b">Andijon Sale</text>
+<text x="100.0" y="356.0" font-size="16" class="m">a store in Telegram</text>
+<text x="48" y="396.0" font-size="16" class="b">Nov</text>
+<text x="100.0" y="396.0" font-size="16" class="b">Shaxmat tahlili</text>
+<text x="100.0" y="420.0" font-size="16" class="m">chess game review</text>
+<text x="48" y="460.0" font-size="16" class="b">Dec</text>
+<text x="100.0" y="460.0" font-size="16" class="b">Berdim-oldim</text>
+<text x="100.0" y="484.0" font-size="16" class="m">a debt ledger bot</text>
+<text x="100.0" y="516.0" font-size="16" class="b">Akuma Notch</text>
+<text x="100.0" y="540.0" font-size="16" class="m">notch and dock for Windows</text>
+<text x="100.0" y="572.0" font-size="16" class="b">Bot oynasi</text>
+<text x="100.0" y="596.0" font-size="16" class="m">desktop client for bots</text>
+</svg>
