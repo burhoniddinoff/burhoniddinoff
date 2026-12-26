@@ -191,7 +191,7 @@ The same steps run every working day. If the totals do not match, nothing is wri
 
 - **Automate the repeated part.** Data that already exists somewhere should not be typed again.
 - **Verify against the source.** Every automatic entry is read back and compared.
-- **Plan for failure.** Services are monitored and backed up every night.
+- **Plan for failure.** Services are monitored and backed up daily.
 - **Keep changes small.** Each one is its own commit.
 
 ## Stack
