@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+<a href="https://akuma-uz.pages.dev/?lang=en"><img src="https://img.shields.io/badge/Website-30363D?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQTc4QkZBIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik0xMiAyYTEwIDEwIDAgMSAwIDAgMjAgMTAgMTAgMCAwIDAgMC0yMHpNMiAxMmgyME0xMiAyYzMgMyA0IDYgNCAxMHMtMSA3LTQgMTBjLTMtMy00LTYtNC0xMHMxLTcgNC0xMHoiLz48L3N2Zz4%3D" alt="Website"></a>
 <a href="https://t.me/brxnw"><img src="https://img.shields.io/badge/Telegram-30363D?style=for-the-badge&amp;logo=telegram&amp;logoColor=26A5E4" alt="Telegram"></a>
 <a href="https://www.linkedin.com/in/brxnw/"><img src="https://img.shields.io/badge/LinkedIn-30363D?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iIzRDOUZFOCIgZD0iTTMgOWg0djEySDN6TTUgM2EyLjMgMi4zIDAgMSAxIDAgNC42QTIuMyAyLjMgMCAwIDEgNSAzek0xMCA5aDMuOHYxLjdjLjYtMSAxLjktMiAzLjktMiAzLjYwMCAwIDQuMzAwIDIuMzAwIDQuMzAwIDUuNDAwVjIxaC00di02LjIwMGMwLTEuNTAwIDAtMy0xLjkwMC0zUzE0IDEzLjMwMCAxNCAxNC43MDBWMjFoLTR6Ii8%2BPC9zdmc%2B" alt="LinkedIn"></a>
 <a href="mailto:burhoniddinoff@gmail.com"><img src="https://img.shields.io/badge/Gmail-30363D?style=for-the-badge&amp;logo=gmail&amp;logoColor=EA4335" alt="Gmail"></a>
