@@ -24,7 +24,7 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 
 <!-- latest -->
 - [Bot oynasi 2.8.0](https://github.com/burhoniddinoff/bot-window/releases/tag/v2.8.0), 26 Dec: a free download, a new chat view with a voice player
-- **Akuma Notch 0.45.2**, 26 Dec: window snapping, drawing on screenshots, the lock screen
+- [Akuma Notch 0.45.2](https://github.com/burhoniddinoff/akuma-notch), 26 Dec: window snapping, drawing on screenshots, the lock screen
 - [AKUMA](https://akuma-uz.pages.dev/?lang=en), 26 Dec: my website, in three languages
 - [Claude office](https://github.com/burhoniddinoff/claude-office), 26 Dec: the source code is open
 - [Live Uzbek subtitles](https://github.com/burhoniddinoff/uzbek-subtitles), 26 Dec: the source code is open
@@ -230,11 +230,11 @@ All pictures use sample data.
   <img src="assets/projects/notch.jpg" width="100%" alt="Akuma Notch: the open notch with the Today page, a desktop with a large date, widgets and the dock">
 </picture>
 
-### Akuma Notch
+### [Akuma Notch](https://github.com/burhoniddinoff/akuma-notch)
 
 <p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
 
-A notch, a dock and desktop widgets for Windows in one program: music with synced lyrics, a Today page, clipboard history and text read from any picture.
+A notch, a dock and desktop widgets for Windows in one program: music with synced lyrics, a Today page, clipboard history and text read from any picture. [Pictures and video](https://github.com/burhoniddinoff/akuma-notch).
 
 `C#` `WPF` `.NET 10`
 
