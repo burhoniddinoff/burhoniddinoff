@@ -69,11 +69,11 @@ Most of these live in private repositories, so here is what each one does. All p
   <img src="assets/projects/notch.jpg" width="100%" alt="Akuma Notch: the open notch with the Today page, a desktop with a large date, widgets and the dock">
 </picture>
 
-### Akuma Notch
+### [Akuma Notch](https://github.com/burhoniddinoff/akuma-notch)
 
-<p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/private_code-6E7681?style=flat-square" alt="private code"></p>
+<p><img src="https://img.shields.io/badge/active_development-1F6FEB?style=flat-square" alt="active development"> <img src="https://img.shields.io/badge/download-238636?style=flat-square" alt="download"></p>
 
-A notch, a dock and desktop widgets for Windows in one program: music with synced lyrics, a Today page with events, notes and a timer, clipboard history, text read from any picture on the screen, downloads, weather and a new wallpaper every day.
+A notch, a dock and desktop widgets for Windows in one program: music with synced lyrics, a Today page with events, notes and a timer, clipboard history, text read from any picture on the screen, downloads, weather and a new wallpaper every day. Pictures, a video and the program are [in its own repository](https://github.com/burhoniddinoff/akuma-notch).
 
 `C#` `WPF` `.NET 10`
 
