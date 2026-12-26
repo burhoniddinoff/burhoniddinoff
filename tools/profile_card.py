@@ -1,33 +1,39 @@
 #!/usr/bin/env python3
 """Profil rasmlari — faqat stdlib, har kuni GitHub Actions ishga tushiradi (.github/workflows/stats.yml).
-  assets/card-*.svg   terminal karta: ASCII personaj, tanishuv, jonli raqamlar
-  assets/city-*.svg   so'nggi 26 hafta 3D shahar + tillar ulushi
-  assets/snake-*.svg  o'sha kunlarni yeb chiqadigan ilon
-Manba: GitHub'ning o'z hissa kalendari (private hissalar soni ham kiradi), assets/lang.json, assets/wakatime.json, assets/ascii.json.
+  assets/banner-*.svg  fasl manzarasi (tools/banner.py), sanaga qarab o'zi almashadi
+  assets/card-*.svg    terminal karta: ASCII personaj, tanishuv, o'tgan hafta, jonli raqamlar
+  assets/city-*.svg    so'nggi haftalar 3D shahar + tillar ulushi
+Manba: GitHub'ning o'z hissa kalendari (private hissalar soni ham kiradi) va assets/ dagi json'lar:
+  lang.json, projects.json  kod hajmi va o'zgargan loyihalar, haftada bir yangilanadi (yopiq repolar ham hisobda)
+  week.json                 qo'lda yoziladi; eskirgan hafta kartadan o'zi tushib qoladi
 python3 tools/profile_card.py [--html contributions.html] [--out assets]
 """
 import datetime, html as H, json, math, os, re, sys, urllib.request
+import banner
 
 USER = 'burhoniddinoff'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WEEKS = 26
-MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
+MONO = banner.MONO
 THEMES = {
     'dark': dict(bg='#0d1117', panel='#161b22', border='#30363d', fg='#e6edf3', muted='#8b949e', accent='#58a6ff',
-                 green='#3fb950', key='#ffa657', dots='#3d444d', levels=['#1b222b', '#443c86', '#7d58ad', '#cc6f9c', '#f7a981'], hero='#f7a981', snake='#8fd3ff',
+                 green='#3fb950', key='#ffa657', dots='#3d444d', levels=['#1b222b', '#443c86', '#7d58ad', '#cc6f9c', '#f7a981'], hero='#f7a981',
                  ascii=dict(m='#ffe9b8', k='#b39c74', h='#6f7fe8', i='#c3ccff', b='#4a58b8', r='#ff7b8b', c='#a78bfa', o='#ffb7a0', g='#5a4a8e', s='#8b949e')),
     'light': dict(bg='#ffffff', panel='#f6f8fa', border='#d0d7de', fg='#1f2328', muted='#59636e', accent='#0969da',
-                  green='#1a7f37', key='#953800', dots='#c4ccd4', levels=['#e9edf1', '#c5bdf0', '#9a86dd', '#c868a6', '#e8637c'], hero='#c2255c', snake='#0969da',
+                  green='#1a7f37', key='#953800', dots='#c4ccd4', levels=['#e9edf1', '#c5bdf0', '#9a86dd', '#c868a6', '#e8637c'], hero='#c2255c',
                   ascii=dict(m='#e0a63a', k='#eed9a8', h='#1b2244', i='#5266c9', b='#3a4f98', r='#d6336c', c='#262c47', o='#f0637a', g='#5aa06f', s='#afb8c1')),
 }
 LANG_COLORS = {'Python': '#3572A5', 'JavaScript': '#e3c93b', 'HTML': '#e34c26', 'CSS': '#663399', 'PowerShell': '#5391FE',
-               'C#': '#178600', 'Shell': '#89e051', 'TypeScript': '#3178c6', '1C': '#ffcc00', 'Kotlin': '#A97BFF',
-               'Java': '#b07219', 'XML': '#0060ac', 'Other': '#6e7681'}
+               'C#': '#178600', 'Shell': '#89e051', 'TypeScript': '#3178c6', 'Kotlin': '#A97BFF', 'Java': '#b07219', 'Other': '#6e7681'}
+MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 
 def arg(name, default=None):
     a = sys.argv
     return a[a.index(name) + 1] if name in a and a.index(name) + 1 < len(a) else default
+
+
+def load(name):
+    return json.load(open(os.path.join(ROOT, 'assets', name + '.json'), encoding='utf-8'))
 
 
 def calendar(src=None):
@@ -48,42 +54,74 @@ def calendar(src=None):
     return dict(sorted(days.items()))
 
 
-def stats(days):
+def when(s):
+    return datetime.date.fromisoformat(s)
+
+
+def short(d):
+    return '%d %s' % (d.day, MONTHS[d.month - 1])
+
+
+def period(a, b):
+    """21–27 Dec yoki 28 Dec – 3 Jan"""
+    return '%d–%s' % (a.day, short(b)) if a.month == b.month else '%s – %s' % (short(a), short(b))
+
+
+def facts(days):
+    """Kartadagi raqamlar. Eskirgan ma'lumot bu yerda tushib qoladi, rasmlar faqat borini chizadi."""
+    today, vals = when(list(days)[-1]), [n for n, _ in days.values()]
+    f = dict(today=today, total=sum(vals), active=sum(1 for v in vals if v), langs=shares(load('lang')), android=load('wakatime')['android_hours'], changed=None, block=None)
+    p, w = load('projects'), load('week')
+    if (today - when(p['date'])).days <= 21:
+        f['changed'] = p['changed']
+    a, b = when(w['from']), when(w['to'])
+    ago = ((today - datetime.timedelta(days=today.weekday())) - (b - datetime.timedelta(days=b.weekday()))).days // 7  # to'liq haftalarda
+    if ago in (0, 1) and w['items']:
+        f['block'] = ('%s week, %s' % ('This' if ago == 0 else 'Last', period(a, b)), w['items'][:3])
+    elif (today - when(p['date'])).days <= 60:  # yangi hafta hali yozilmagan: oxirgi o'zgargan loyihalar va sanasi
+        f['block'] = ('Recently changed', [(n, short(when(d))) for n, d in p['recent'][:3]])
+    return f
+
+
+def shares(langs):
+    """Tillar ulushi: XAML C# ga qo'shiladi, 5% dan kichiklari 'Other' ga yig'iladi."""
+    langs = dict(langs)
+    langs['C#'] = langs.get('C#', 0) + langs.pop('XAML', 0)
+    tot = sum(langs.values()) or 1
+    items = sorted(((k, v) for k, v in langs.items() if v / tot >= .05 and k != 'Other'), key=lambda kv: -kv[1])
+    items.append(('Other', tot - sum(v for _, v in items)))
+    foiz = {k: 100 * v / tot for k, v in items}
+    butun = {k: int(x) for k, x in foiz.items()}
+    for k in sorted(foiz, key=lambda k: butun[k] - foiz[k])[:100 - sum(butun.values())]:
+        butun[k] += 1  # yaxlitlangan foizlar yig'indisi doim 100 bo'ladi
+    return [(k, n / 100) for k, n in butun.items() if n]
+
+
+def weeks(days, n):
+    """So'nggi n hafta: [(hafta, kun 0=yakshanba, sana, soni, daraja)]"""
+    last = when(list(days)[-1])
+    d = last - datetime.timedelta(days=(last.weekday() + 1) % 7 + (n - 1) * 7)
+    out = []
+    while d <= last:
+        c, lv = days.get(d.isoformat(), (0, 0))
+        out.append((len(out) // 7, len(out) % 7, d, c, lv))
+        d += datetime.timedelta(days=1)
+    return out
+
+
+def span(days, lo=13, hi=26):
+    """Shahar necha hafta: tarix to'lgani sari 13 dan 26 gacha o'zi kengayadi, bo'sh yer qolmaydi."""
     ds = list(days)
-    vals = [days[d][0] for d in ds]
-    i = len(vals) - 1
-    if vals[i] == 0:  # bugun hali 0 bo'lsa seriya kechadan sanaladi
-        i -= 1
-    cur = 0
-    while i >= 0 and vals[i] > 0:
-        cur += 1; i -= 1
-    best = run = 0
-    for v in vals:
-        run = run + 1 if v else 0
-        best = max(best, run)
-    top = max(range(len(vals)), key=lambda k: vals[k])
-    return dict(total=sum(vals), active=sum(1 for v in vals if v), cur=cur, best=best, top_n=vals[top], top_d=ds[top],
-                month=sum(days[d][0] for d in ds if d.startswith(ds[-1][:7])), last30=sum(vals[-30:]), today=ds[-1])
+    first = next((d for d in ds[-hi * 7:] if days[d][0]), ds[-1])
+    return max(lo, min(hi, (when(ds[-1]) - when(first)).days // 7 + 1))
 
 
 def fmt(n):
-    return '{:,}'.format(n).replace(',', ' ')
+    return '{:,}'.format(n)
 
 
-def day(s, f='%d %b'):
-    return datetime.date.fromisoformat(s).strftime(f)
-
-
-def weeks(days):
-    """So'nggi 26 hafta: [(hafta, kun 0=yakshanba, sana, soni, daraja)]"""
-    last = datetime.date.fromisoformat(list(days)[-1])
-    d = last - datetime.timedelta(days=(last.weekday() + 1) % 7 + (WEEKS - 1) * 7)
-    out = []
-    while d <= last:
-        n, lv = days.get(d.isoformat(), (0, 0))
-        out.append((len(out) // 7, len(out) % 7, d, n, lv))
-        d += datetime.timedelta(days=1)
-    return out
+def esc(s):
+    return H.escape(str(s))
 
 
 def frame(t, w, h, label, title=None, css=''):
@@ -94,25 +132,40 @@ def frame(t, w, h, label, title=None, css=''):
         o.append('<path d="M.5 12.5a12 12 0 0 1 12-12h%da12 12 0 0 1 12 12v22.5h-%dz" fill="%s"/><path d="M0 35h%d" stroke="%s"/>' % (w - 25, w - 1, t['panel'], w, t['border']))
         for k, c in enumerate(['#ff5f57', '#febc2e', '#28c840']):
             o.append('<circle cx="%d" cy="18" r="5.5" fill="%s"/>' % (22 + k * 18, c))
-        o.append('<text x="%d" y="22.5" font-size="12" class="m" text-anchor="middle">%s</text>' % (w // 2, H.escape(title)))
+        o.append('<text x="%d" y="22.5" font-size="12" class="m" text-anchor="middle">%s</text>' % (w // 2, esc(title)))
     return o
 
 
 # ---------- terminal karta ----------
+CURSOR = '.cur{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.cur{animation:none}}'
+
+
 def ascii_art():
     """assets/ascii.json (oy, bola, mushuk): har katak rang guruhi -> [(belgi, guruh)]."""
     ramp = dict(m='::;:', k='.', h='@%#@', i='*', b='#%*#', r='O', c='@', o='+', g='=-', s='.*+')
     out = []
-    for y, row in enumerate(json.load(open(os.path.join(ROOT, 'assets', 'ascii.json'), encoding='utf-8'))):
+    for y, row in enumerate(load('ascii')):
         out.append([(' ' if c == ' ' else ramp[c][(x * 7 + y * 5) % len(ramp[c])], c) for x, c in enumerate(row)])
     return out
 
 
-def card(days, st, t):
+def card_label(f):
+    s = 'Abdulqodir, Andijan, Uzbekistan. %s contributions in the last year, %d active days.' % (fmt(f['total']), f['active'])
+    if f['changed']:
+        s += ' %d projects changed in the last 30 days.' % f['changed']
+    if f['block']:
+        s += ' %s: %s.' % (f['block'][0], '; '.join('%s, %s' % tuple(x) for x in f['block'][1]))
+    return s
+
+
+def now(f):
+    """Hozirgi asosiy tillar: o'lchovdan olinadi, belgilash tillari sanalmaydi."""
+    return [k for k, _ in f['langs'] if k not in ('HTML', 'CSS', 'Other')]
+
+
+def card(f, t):
     W, Hh = 900, 478
-    o = frame(t, W, Hh, 'Abdulqodir, Andijan, Uzbekistan. %s contributions in the last year, %d active days, current streak %d days.'
-              % (fmt(st['total']), st['active'], st['cur']), 'abdulqodir@andijan: ~',
-              '.cur{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.cur{animation:none}}')
+    o = frame(t, W, Hh, card_label(f), 'abdulqodir@andijan: ~', CURSOR)
     o.append('<text x="26" y="62" font-size="13"><tspan class="g">$</tspan> whoami --full</text>')
     for r, line in enumerate(ascii_art()):
         s, i = '', 0
@@ -129,45 +182,43 @@ def card(days, st, t):
 
     def head(s):
         nonlocal y
-        o.append('<text x="%d" y="%d" font-size="13" class="b">%s</text><path d="M%d %dH%d" stroke="%s"/>' % (X0, y, s, X0 + len(s) * 8 + 8, y - 4, X1, t['dots']))
-        y += 21
+        o.append('<text x="%d" y="%d" font-size="13" class="b">%s</text><path d="M%d %dH%d" stroke="%s"/>' % (X0, y, esc(s), X0 + len(s) * 8 + 8, y - 4, X1, t['dots']))
+        y += 21.5
 
-    def row(k, v, x0=X0, x1=X1, cls='', step=True):
+    def row(k, v, cls='', x0=X0, x1=X1, step=True):
         nonlocal y
         a, b = x0 + (len(k) + 1) * 7.9 + 5, x1 - len(v) * 7.9 - 6
-        o.append('<text x="%d" y="%d" font-size="13"><tspan class="k">%s</tspan><tspan class="m">:</tspan></text>' % (x0, y, k))
+        o.append('<text x="%d" y="%.1f" font-size="13"><tspan class="k">%s</tspan><tspan class="m">:</tspan></text>' % (x0, y, esc(k)))
         if b - a > 6:
-            o.append('<path d="M%.1f %dH%.1f" stroke="%s" stroke-width="1.5" stroke-dasharray="1.5 6"/>' % (a, y - 3, b, t['dots']))
-        o.append('<text x="%d" y="%d" font-size="13" text-anchor="end" class="%s">%s</text>' % (x1, y, cls, H.escape(v)))
+            o.append('<path d="M%.1f %.1fH%.1f" stroke="%s" stroke-width="1.5" stroke-dasharray="1.5 6"/>' % (a, y - 3, b, t['dots']))
+        o.append('<text x="%d" y="%.1f" font-size="13" text-anchor="end" class="%s">%s</text>' % (x1, y, cls, esc(v)))
         if step:
-            y += 20.5
-
-    def pair(k1, v1, k2, v2, c1='', c2=''):
-        m = (X0 + X1) // 2
-        row(k1, v1, X0, m - 12, 'b ' + c1, False)
-        row(k2, v2, m + 12, X1, 'b ' + c2)
+            y += 21
     head('abdulqodir@andijan')
     row('Location', 'Andijan, Uzbekistan')
     row('Coding since', '2022')
-    row('Builds', 'Telegram bots, web apps, Windows tools')
     y += 9
-    row('Languages.Now', 'Python, JavaScript, PowerShell, C#')
+    row('Languages.Now', ', '.join(now(f) + ['PowerShell']))
     row('Languages.Before', 'Kotlin, Java')
+    row('Android', '%s hours on WakaTime' % fmt(f['android']))
+    y += 9
     row('Backend', 'FastAPI, aiogram, SQLite, Linux')
     row('Frontend', 'React, Telegram Mini Apps')
     row('Integrations', 'Google Sheets, Hikvision, 1C')
-    y += 11
-    head('Contact')
-    row('Telegram', '@brxnw')
-    row('LinkedIn', 'in/brxnw')
-    row('LeetCode', 'brxnw')
-    y += 11
+    if f['block']:
+        y += 12
+        head(f['block'][0])
+        for k, v in f['block'][1]:
+            row(k, v)
+    y += 12
     head('GitHub, last 12 months')
-    pair('Contributions', fmt(st['total']), 'Active days', str(st['active']), 'a')
-    pair('Streak now', '%d days' % st['cur'], 'Longest', '%d days' % st['best'], 'g')
-    pair('Last 30 days', fmt(st['last30']), 'Best day', '%s, %s' % (fmt(st['top_n']), day(st['top_d'])))
+    m = (X0 + X1) // 2
+    row('Contributions', fmt(f['total']), 'b a', X0, m - 12, False)
+    row('Active days', str(f['active']), 'b', m + 12, X1)
+    if f['changed']:
+        row('Projects changed, last 30 days', str(f['changed']), 'b g')
     o.append('<text x="26" y="%d" font-size="13"><tspan class="g">$</tspan> <tspan class="cur">▋</tspan></text>' % (Hh - 20))
-    o.append('<text x="%d" y="%d" font-size="11" class="m" text-anchor="end">updated %s, private work included</text></svg>' % (X1, Hh - 16, day(st['today'], '%d %b %Y')))
+    o.append('<text x="%d" y="%d" font-size="11" class="m" text-anchor="end">updated %s, private work included</text></svg>' % (X1, Hh - 14, '%s %d' % (short(f['today']), f['today'].year)))
     return '\n'.join(o) + '\n'
 
 
@@ -178,27 +229,13 @@ def shade(c, k):
     return '#%02x%02x%02x' % tuple(v)
 
 
-def shares(langs):
-    """1% dan kichiklari 'Other' ga yig'iladi."""
-    tot = sum(langs.values()) or 1
-    small = sum(v for k, v in langs.items() if v / tot < 0.01 or k == 'Other')
-    items = sorted(((k, v / tot) for k, v in langs.items() if v / tot >= 0.01 and k != 'Other'), key=lambda kv: -kv[1])
-    if small / tot >= 0.005:
-        items.append(('Other', small / tot))
-    return items
-
-
-def city(days, st, t, langs, waka):
-    W, Hh = 900, 560
-    cells = weeks(days)
-    o = frame(t, W, Hh, '3D view of the last 26 weeks of GitHub contributions, %s this month. Languages: %s.' % (
-        fmt(st['month']), ', '.join('%s %.0f%%' % (k, 100 * v) for k, v in shares(langs))))
-    a, b, cx, cy = 21.5, 9.6, 190, 96
+def towers(cells, t, a, b, cx, cy, k, fs):
+    """Bir kun bitta minora. a, b: katakning yarim eni va bo'yi, k: balandlik ko'paytmasi."""
     P = lambda w, d, z=0: '%.1f %.1f' % (cx + (w - d) * a, cy + (w + d) * b - z)
-    g = .07
+    g, o = .07, []
     for w, d, date, n, lv in sorted(cells, key=lambda c: (c[0] + c[1], c[0])):
         c = t['levels'][lv]
-        h = 3 if n == 0 else 7 + 11.5 * math.log2(1 + n)
+        h = 3 if n == 0 else 7 + k * math.log2(1 + n)
         w0, w1, d0, d1 = w + g, w + 1 - g, d + g, d + 1 - g
         o.append('<g><title>%s: %d</title><path d="M%sL%sL%sL%sZ" fill="%s"/><path d="M%sL%sL%sL%sZ" fill="%s"/><path d="M%sL%sL%sL%sZ" fill="%s"/></g>' % (
             date.isoformat(), n,
@@ -208,75 +245,58 @@ def city(days, st, t, langs, waka):
     seen = None
     for w, d, date, n, lv in cells:
         if d == 6 and date.month != seen and (seen is not None or date.day < 20):
-            x, y = cx + (w - 7) * a, cy + (w + 7) * b
-            o.append('<text x="%.1f" y="%.1f" font-size="12" class="m" text-anchor="middle">%s</text>' % (x + 8, y + 20, date.strftime('%b')))
+            o.append('<text x="%.1f" y="%.1f" font-size="%s" class="m" text-anchor="middle">%s</text>' % (cx + (w - 7) * a + 8, cy + (w + 7) * b + fs * 1.7, fs, MONTHS[date.month - 1]))
         if d == 6:
             seen = date.month
-    # o'ng yuqori burchak: asosiy raqam
-    o.append('<text x="872" y="50" font-size="13" class="m" text-anchor="end">contributions this month</text>'
-             '<text x="872" y="92" font-size="40" class="b" style="fill:%s" text-anchor="end">%s</text>'
-             '<text x="872" y="118" font-size="13" class="m" text-anchor="end">last 26 weeks, one tower per day</text>' % (t['hero'], fmt(st['month'])))
-    o.append('<path d="M26 452H874" stroke="%s"/>' % t['border'])
-    bw = W - 52
-    for n, (title, data) in enumerate((('code in my repositories', langs), ('all-time coding hours, WakaTime', waka))):
-        by, lx = 484 + n * 44, 26
-        for name, v in shares(data):
-            label = '%s %.0f%%' % (name, 100 * v)
-            o.append('<circle cx="%.1f" cy="%d" r="4.5" fill="%s"/><text x="%.1f" y="%d" font-size="12">%s</text>' % (
-                lx + 4.5, by - 13, LANG_COLORS.get(name, '#6e7681'), lx + 15, by - 9, H.escape(label)))
-            lx += 15 + len(label) * 7.3 + 20
-        o.append('<text x="%d" y="%d" font-size="12" class="m" text-anchor="end">%s</text>' % (W - 26, by - 9, title))
-        o.append('<clipPath id="b%d"><rect x="26" y="%d" width="%d" height="8" rx="4"/></clipPath><g clip-path="url(#b%d)">' % (n, by, bw, n))
-        bx = 26.0
-        for name, v in shares(data):
-            o.append('<rect x="%.1f" y="%d" width="%.1f" height="8" fill="%s"/>' % (bx, by, bw * v + .5, LANG_COLORS.get(name, '#6e7681')))
-            bx += bw * v
-        o.append('</g>')
-    o.append('</svg>')
-    return '\n'.join(o) + '\n'
+    return o
 
 
-# ---------- ilon ----------
-def snake(days, t):
-    S, G, X, Y = 25, 6, 48, 20
-    pit = S + G
-    cells = {(w, d): (date, n, lv) for w, d, date, n, lv in weeks(days)}
-    W, Hh = X * 2 + WEEKS * pit - G, Y * 2 + 7 * pit - G
-    route = [(w, d) for d in range(7) for w in (range(WEEKS) if d % 2 == 0 else reversed(range(WEEKS)))]
-    path = [(-2, 0)] + route + [(WEEKS + 1, 6)]
-    step = .085
-    dur = (len(path) + 14) * step
-    c = lambda p: (X + p[0] * pit + S / 2, Y + p[1] * pit + S / 2)
-    o = ['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="A snake eating the last 26 weeks of contributions">' % (W, Hh, W, Hh)]
-    for (w, d), (date, n, lv) in cells.items():
-        at = (path.index((w, d)) + 1) * step / dur
-        eat = '' if lv == 0 else '<animate attributeName="fill" dur="%.2fs" repeatCount="indefinite" calcMode="discrete" keyTimes="0;%.4f;.985;1" values="%s;%s;%s;%s"/>' % (
-            dur, at, t['levels'][lv], t['levels'][0], t['levels'][lv], t['levels'][lv])
-        o.append('<rect x="%d" y="%d" width="%d" height="%d" rx="5" fill="%s">%s</rect>' % (X + w * pit, Y + d * pit, S, S, t['levels'][lv], eat))
-    d = 'M' + 'L'.join('%.1f %.1f' % c(p) for p in path)
-    frac = (len(path) - 1) * step / dur
-    n = 7
-    for k in reversed(range(n)):
-        r = 12.5 - k * 1.05
-        eyes = '' if k else '<circle cx="4.5" cy="-4.5" r="2.3" fill="#fff"/><circle cx="4.5" cy="4.5" r="2.3" fill="#fff"/><circle cx="5.2" cy="-4.5" r="1.1"/><circle cx="5.2" cy="4.5" r="1.1"/>'
-        lag = k * .62 * step / dur
-        o.append('<g transform="translate(%.1f %.1f)"><animateMotion dur="%.2fs" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;%.4f;%.4f;1" path="%s"/>'
-                 '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>%s</g>' % (
-                     0, 0, dur, lag, frac + lag, d, -r, -r, 2 * r, 2 * r, r * .62, t['snake'], eyes))
-    o.append('</svg>')
-    return '\n'.join(o) + '\n'
+def bar(langs, x0, x1, y):
+    o, x = ['<clipPath id="bar"><rect x="%d" y="%d" width="%d" height="9" rx="4.5"/></clipPath><g clip-path="url(#bar)">' % (x0, y, x1 - x0)], x0
+    for name, v in langs:
+        o.append('<rect x="%.1f" y="%d" width="%.1f" height="9" fill="%s"/>' % (x, y, (x1 - x0) * v + .5, LANG_COLORS.get(name, '#6e7681')))
+        x += (x1 - x0) * v
+    return o + ['</g>']
+
+
+def headline(f, days, n):
+    """Shahar ustidagi katta raqam: o'zgargan loyihalar, u eskirgan bo'lsa faol kunlar."""
+    if f['changed']:
+        return 'projects changed, last 30 days', f['changed']
+    return 'active days, last %d weeks' % n, sum(1 for c in weeks(days, n) if c[3])
+
+
+def city_label(f, n):
+    return '3D view of the last %d weeks of GitHub contributions, one tower per day. Languages in my projects: %s.' % (n, ', '.join('%s %.0f%%' % (k, 100 * v) for k, v in f['langs']))
+
+
+def city(f, days, t):
+    W, Hh, n = 900, 474, span(days)
+    a = min(33, 690 / (n + 7))
+    o = frame(t, W, Hh, city_label(f, n)) + towers(weeks(days, n), t, a, a * .436, 26 + 7 * a, 96, 11.5 + 2 * (26 - n) / 13, 13)
+    text, num = headline(f, days, n)
+    o.append('<text x="872" y="50" font-size="13" class="m" text-anchor="end">%s</text><text x="872" y="92" font-size="40" class="b" style="fill:%s" text-anchor="end">%s</text>'
+             '<text x="872" y="118" font-size="13" class="m" text-anchor="end">last %d weeks, one tower per day</text>' % (text, t['hero'], num, n))
+    o.append('<path d="M26 400H874" stroke="%s"/>' % t['border'])
+    x = 26
+    for name, v in f['langs']:
+        s = '%s %.0f%%' % (name, 100 * v)
+        o.append('<circle cx="%.1f" cy="423" r="4.5" fill="%s"/><text x="%.1f" y="427.5" font-size="13">%s</text>' % (x + 4.5, LANG_COLORS.get(name, '#6e7681'), x + 15, esc(s)))
+        x += 15 + len(s) * 7.9 + 22
+    o.append('<text x="874" y="427.5" font-size="13" class="m" text-anchor="end">languages in my projects</text>')
+    return '\n'.join(o + bar(f['langs'], 26, 874, 438) + ['</svg>']) + '\n'
 
 
 def main():
     days = calendar(arg('--html'))
-    st = stats(days)
-    langs, waka = (json.load(open(os.path.join(ROOT, 'assets', f), encoding='utf-8')) for f in ('lang.json', 'wakatime.json'))
+    f = facts(days)
     out = arg('--out', os.path.join(ROOT, 'assets'))
     os.makedirs(out, exist_ok=True)
     for name, t in THEMES.items():
-        for part, svg in (('card', card(days, st, t)), ('city', city(days, st, t, langs, waka)), ('snake', snake(days, t))):
-            open(os.path.join(out, '%s-%s.svg' % (part, name)), 'w', encoding='utf-8', newline='\n').write(svg)
-    print(json.dumps(st))
+        for part, svg in (('banner', banner.banner(name, f['today'])), ('banner-phone', banner.banner_phone(name, f['today'])), ('card', card(f, t)), ('city', city(f, days, t))):
+            with open(os.path.join(out, '%s-%s.svg' % (part, name)), 'w', encoding='utf-8', newline='\n') as q:
+                q.write(svg)
+    print(json.dumps(f, default=str, ensure_ascii=False))
 
 
 if __name__ == '__main__':

@@ -1,8 +1,11 @@
 {
- "Python": 37215628,
- "PowerShell": 2452489,
- "JavaScript": 889489,
- "HTML": 829634,
- "CSS": 141556,
- "Other": 121908
+ "Python": 6452708,
+ "C#": 2456676,
+ "JavaScript": 2175081,
+ "HTML": 1044569,
+ "CSS": 414240,
+ "PowerShell": 350711,
+ "Shell": 140386,
+ "XAML": 126854,
+ "Batch": 4805
 }
