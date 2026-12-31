@@ -23,7 +23,7 @@ I build Telegram bots, web apps and Windows tools that replace paper forms and m
 ### Latest
 
 <!-- latest -->
-- [Bot oynasi 2.8.0](https://github.com/burhoniddinoff/bot-window/releases/tag/v2.8.0), 26 Dec: a free download, a new chat view with a voice player
+- [Bot oynasi 2.9.1](https://github.com/burhoniddinoff/bot-window/releases/tag/v2.9.1), 30 Dec: a Windows app for running a Telegram bot
 - [Akuma Notch 0.45.2](https://github.com/burhoniddinoff/akuma-notch), 26 Dec: window snapping, drawing on screenshots, the lock screen
 - [AKUMA](https://akuma-uz.pages.dev/?lang=en), 26 Dec: my website, in three languages
 - [Claude office](https://github.com/burhoniddinoff/claude-office), 26 Dec: the source code is open
@@ -84,17 +84,17 @@ Reviews chess.com and lichess games in the browser with no daily limit: every mo
 ### Puzzle of the day
 
 <!-- puzzle -->
-Black to move, mate in two. Rated 1157 on lichess.
+Black to move, mate in two. Rated 1206 on lichess.
 
 <details>
 <summary>Answer</summary>
 <br>
 
-`1... Qc2+ 2. Ka1 Qxb2#`
+`1... Nf3+ 2. Kh1 Rxg1#`
 
 </details>
 
-[See the whole game in Shaxmat tahlili](https://shaxmat-tahlili.pages.dev/#g=1.WyIiLCIiLCIiLCIiLCIiLCIiLCIiLCIiXQ.DAc0CUYFuQqFBn4LlQktB1oNPA3LBPcLEwfqBooEmwpDBPMKtQvrCNwI-wpuDWsLowqvCWoMegxRDHQNMQ62C_gItQ3BAv0KSwU_D4IJbQkmBaUHhAAeBkIAMAiVCTwNTQdkB9QG9gtmDe8N9QryCuMKNAOrDPcLcgfvDV0N9wu1De8JWws&p=67&s=b)
+[See the whole game in Shaxmat tahlili](https://shaxmat-tahlili.pages.dev/#g=1.WyIiLCIiLCIiLCIiLCIiLCIiLCIiLCIiXQ.DAc0C4oG8wjaCOwI3Aj7CEYFfguOBT0NhQMjC0QB-gzVBiwKAwMoAxsDcwhODKEKMQ4qDocBvA9MB60HywTeAwUDPQ8CBbkKgQRqBggEmQKAAAoFDQWPBxQHtAjGAXUJ0gjiCqMMqwyCDCUHEwc4B4cAXAnMAl4DMgwNBwsFnAVUBRYHggG2C90I3AJVBzwHnQWcB9YD&p=75&s=b)
 <!-- /puzzle -->
 
 </td>
