@@ -84,17 +84,17 @@ Reviews chess.com and lichess games in the browser with no daily limit: every mo
 ### Puzzle of the day
 
 <!-- puzzle -->
-Black to move, mate in two. Rated 1206 on lichess.
+Black to move, mate in two. Rated 1157 on lichess.
 
 <details>
 <summary>Answer</summary>
 <br>
 
-`1... Nf3+ 2. Kh1 Rxg1#`
+`1... Qxf2+ 2. Kh1 Qxg2#`
 
 </details>
 
-[See the whole game in Shaxmat tahlili](https://shaxmat-tahlili.pages.dev/#g=1.WyIiLCIiLCIiLCIiLCIiLCIiLCIiLCIiXQ.DAc0C4oG8wjaCOwI3Aj7CEYFfguOBT0NhQMjC0QB-gzVBiwKAwMoAxsDcwhODKEKMQ4qDocBvA9MB60HywTeAwUDPQ8CBbkKgQRqBggEmQKAAAoFDQWPBxQHtAjGAXUJ0gjiCqMMqwyCDCUHEwc4B4cAXAnMAl4DMgwNBwsFnAVUBRYHggG2C90I3AJVBzwHnQWcB9YD&p=75&s=b)
+[See the whole game in Shaxmat tahlili](https://shaxmat-tahlili.pages.dev/#g=1.WyIiLCIiLCIiLCIiLCIiLCIiLCIiLCIiXQ.DAc0CcsEuQqKBH4LBQO9CEYF8wqEAbwPggn3C-YH6wiDACMHEwf7Cl8LawtJBmIKwQIwCIsGYAZSBjoLWgpyCggE_Q5CAuoG1Qb7BkwF-A7FAPsMAwHbAokErAeVBw&p=47&s=b)
 <!-- /puzzle -->
 
 </td>
