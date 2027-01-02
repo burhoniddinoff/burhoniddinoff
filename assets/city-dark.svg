@@ -90,10 +90,12 @@
 <g><title>2026-12-25: 664</title><path d="M426.6 207.0L455.0 219.4L455.0 353.0L426.6 340.6Z" fill="#c18465"/><path d="M455.0 219.4L483.4 207.0L483.4 340.6L455.0 353.0Z" fill="#8f624b"/><path d="M455.0 194.6L483.4 207.0L455.0 219.4L426.6 207.0Z" fill="#f8b390"/></g>
 <g><title>2026-12-31: 373</title><path d="M492.6 218.2L521.0 230.6L521.0 353.0L492.6 340.6Z" fill="#9f577a"/><path d="M521.0 230.6L549.4 218.2L549.4 340.6L521.0 353.0Z" fill="#76405a"/><path d="M521.0 205.8L549.4 218.2L521.0 230.6L492.6 218.2Z" fill="#d280a8"/></g>
 <g><title>2026-12-26: 686</title><path d="M393.6 220.8L422.0 233.1L422.0 367.4L393.6 355.0Z" fill="#c18465"/><path d="M422.0 233.1L450.4 220.8L450.4 355.0L422.0 367.4Z" fill="#8f624b"/><path d="M422.0 208.4L450.4 220.8L422.0 233.1L393.6 220.8Z" fill="#f8b390"/></g>
-<g><title>2027-01-01: 71</title><path d="M459.6 264.7L488.0 277.1L488.0 367.4L459.6 355.0Z" fill="#352f69"/><path d="M488.0 277.1L516.4 264.7L516.4 355.0L488.0 367.4Z" fill="#27234e"/><path d="M488.0 252.3L516.4 264.7L488.0 277.1L459.6 264.7Z" fill="#5a5395"/></g>
+<g><title>2027-01-01: 208</title><path d="M459.6 243.9L488.0 256.3L488.0 367.4L459.6 355.0Z" fill="#624587"/><path d="M488.0 256.3L516.4 243.9L516.4 355.0L488.0 367.4Z" fill="#483364"/><path d="M488.0 231.6L516.4 243.9L488.0 256.3L459.6 243.9Z" fill="#8d6cb7"/></g>
+<g><title>2027-01-02: 39</title><path d="M426.6 290.5L455.0 302.9L455.0 381.7L426.6 369.4Z" fill="#352f69"/><path d="M455.0 302.9L483.4 290.5L483.4 369.4L455.0 381.7Z" fill="#27234e"/><path d="M455.0 278.2L483.4 290.5L455.0 302.9L426.6 290.5Z" fill="#5a5395"/></g>
 <text x="34.0" y="218.8" font-size="13" class="m" text-anchor="middle">Oct</text>
 <text x="166.0" y="276.4" font-size="13" class="m" text-anchor="middle">Nov</text>
 <text x="298.0" y="333.9" font-size="13" class="m" text-anchor="middle">Dec</text>
+<text x="430.0" y="391.5" font-size="13" class="m" text-anchor="middle">Jan</text>
 <text x="872" y="50" font-size="13" class="m" text-anchor="end">projects changed, last 30 days</text><text x="872" y="92" font-size="40" class="b" style="fill:#f7a981" text-anchor="end">19</text><text x="872" y="118" font-size="13" class="m" text-anchor="end">last 13 weeks, one tower per day</text>
 <path d="M26 400H874" stroke="#30363d"/>
 <circle cx="30.5" cy="423" r="4.5" fill="#3572A5"/><text x="41.0" y="427.5" font-size="13">Python 47%</text>
